@@ -97,3 +97,17 @@ def test_api_validation_and_estop(client):
     assert c.post("/api/estop/reset", json={"confirm": False}).status_code == 400
     assert c.post("/api/estop/reset", json={"confirm": True}).status_code == 200
     assert c.post("/api/missions", json={"scenario": "low_risk", "policy": "deterministic"}).status_code == 200
+
+
+def test_scheduler_interval_change_does_not_force_a_run(mgr):
+    s = Scheduler(mgr, SchedulerConfig(enabled=True, interval_s=60, scenario="low_risk", policy="deterministic"))
+    assert s.tick(6000.0)                     # first run of slot 100
+    wait_idle(mgr)
+    s.configure(interval_s=120)               # only the interval changes
+    assert s.tick(6010.0) is None             # no immediate extra run
+    s.configure(scenario="freezing_normal")   # a different job does start promptly
+    assert s.tick(6020.0) == "scheduled:freezing_normal:50"
+    wait_idle(mgr)
+    for i in range(80):
+        s._note(f"n{i}")
+    assert len(s.status.history) <= 50

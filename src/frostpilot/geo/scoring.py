@@ -209,7 +209,7 @@ def rank_candidates(net: RoadNetwork, obs: list[Observation], weather: WeatherSn
             reasons.append("weather screening risk below dispatch minimum")
         cands.append(InspectionCandidate(segment_id=sid, waypoint_id=seg.waypoint_id, name=seg.name,
                                          risk=round(r, 3), uncertainty=round(u, 3), importance=i,
-                                         proximity=round(dprox, 3), priority=round(p, 3),
+                                         proximity=round(dprox, 3), priority=round(p, 3), verification=e,
                                          network_distance_m=None if d_m is None else round(d_m, 1),
                                          reasons=reasons, eligible=eligible))
     cands.sort(key=lambda c: (-c.priority, c.segment_id))

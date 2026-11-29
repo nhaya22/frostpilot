@@ -89,9 +89,36 @@ class MissionRunner:
         if ctx.state != state:
             self.db.set_mission_state(self.mission_id, ctx.state, state, outcome)
             ctx.state = state
+        self._save_snapshot()
         self.db.finish_mission(self.mission_id, state, outcome, summary)
         self.audit.log("mission_end", state=state.value, result_summary=outcome, explanation=summary,
                        cancelled=state == S.CANCELLED)
+
+    def _save_snapshot(self) -> None:
+        """Record what the operator needs to review this mission later (history / replay / reports).
+
+        Read-only with respect to the mission: it never changes a decision, and a failure here is logged, not raised.
+        """
+        ctx = self.ctx
+        try:
+            st = self.sim.get_status()
+            extra = getattr(self.sim, "turnarounds", None)
+            self.db.save_snapshot(self.mission_id, {
+                "scenario": self.scenario_name, "policy": self.policy.label, "is_llm": self.policy.is_llm,
+                "trigger": self.trigger, "weather_source": self.weather_source,
+                "weather": ctx.weather.model_dump(mode="json") if ctx.weather else None,
+                "candidates": [c.model_dump() for c in ctx.candidates],
+                "route": None if not ctx.route else {"targets": ctx.route.targets,
+                                                     "distance_m": ctx.route.total_distance_m,
+                                                     "path": self.net.path_latlng(ctx.route.node_path, extra)},
+                "rover_path": self.net.path_latlng(st.path_taken, extra),
+                "distance_travelled_m": round(st.distance_travelled_m, 1),
+                "blocked_edges": sorted(ctx.blocked_edges), "inspected": sorted(ctx.inspected),
+                "reports": list(ctx.reports.values()),
+                "llm_calls": self.llm_calls, "cost_credits": round(self.cost, 6), "tool_calls": ctx.tool_calls,
+            })
+        except Exception as e:   # pragma: no cover - defensive
+            self.audit.log("decision", state=ctx.state.value, explanation=f"mission snapshot not saved: {e!r}")
 
     def _safe_terminate(self, reason: str) -> None:
         """Bounded, deterministic wind-down: let movement settle, then return to depot without the policy."""

@@ -107,6 +107,11 @@ outcome (`budget_exhausted`, `llm_budget_exhausted`, `time_budget_exhausted`, `r
 * Scheduler: interval monitoring with slot trigger keys (`scheduled:<scenario>:<slot>`). Duplicate triggers are
   rejected by a unique key, and only one mission can be active at a time (partial unique index).
 
+## What the agent does NOT see
+Operator features (mission history, "why this road?", work-order lifecycle, treatment advice, frost outlook,
+KPIs; see README) live outside the agent loop. They read what the agent recorded, plus a per-mission snapshot the
+runner saves when a mission ends. None of them is a tool, and none changes scoring or the gateway.
+
 ## Reproducing the agent's results
 ```
 python scripts/run_all_scenarios.py --policy llm --out tests/scenarios/RUNS-llm.md

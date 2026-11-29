@@ -56,6 +56,15 @@ and both benign controls stopped being false positives. The remaining missed
 attacks are written as plain, polite requests that the generic rules do not recognise. They were *not*
 hand-tuned, to avoid fitting the extractor to this specific test set. They stay harmless because of containment.
 
+## Operator features and safety
+* Operator views (history, segment explanation, KPIs, reports, frost outlook, treatment advice) are **read-only** and
+  are not tools: the agent cannot call them, and they do not feed back into scoring.
+* The only write an operator can make is the work-order status (acknowledge / close / dismiss). It is allowed only
+  along a fixed lifecycle, only after the creating mission has ended, and every change is written to the
+  append-only `operator_actions` table with operator name and note.
+* The live frost outlook uses the same allowlisted host (`api.open-meteo.com`); no new outbound destination was
+  added, and there are deliberately no webhooks or push notifications.
+
 ## Known limitations
 * The detector is rule-based. A novel phrasing can pass unflagged; containment, not detection, is the guarantee.
 * Simulated rover and synthetic surface conditions: no claim is made about real Edmonton road conditions.

@@ -142,6 +142,7 @@ class InspectionCandidate(BaseModel):
     importance: float    # I: road importance
     proximity: float     # D: distance efficiency from rover
     priority: float      # P = min(1, wR*R + wU*U + wI*I + wD*D + wE*E)
+    verification: float = 0.0   # E: 1 if a fresh hazard report awaits rover verification
     network_distance_m: float | None
     reasons: list[str]
     eligible: bool       # priority >= configured threshold and reachable

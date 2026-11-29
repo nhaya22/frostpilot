@@ -56,6 +56,8 @@
 
   <div class="mapwrap">
     <div id="map"></div>
+    <div id="replayBar" class="replaybar hidden"></div>
+    <div id="drawer" class="drawer hidden"></div>
     <div class="simlabel">SIMULATED rover &amp; surface readings · real Edmonton road geometry (OSM)</div>
     <div class="legend">
       <div><i class="l l-hazard"></i>Verified hazard</div>
@@ -65,6 +67,8 @@
       <div><i class="l l-route"></i>Planned route</div>
       <div><i class="l l-path"></i>Rover path</div>
       <div><i class="l l-block"></i>Blocked edge</div>
+      <div class="legend-wide"><label><input type="checkbox" id="ageMode"> colour roads by time since last rover check</label></div>
+      <div class="legend-wide muted">Click any road for "why this road?"</div>
     </div>
   </div>
 
@@ -92,11 +96,23 @@
 
 <footer>
   <div class="streamhead">
-    <h2>Live audit stream</h2>
-    <label><input type="checkbox" id="showAll" checked> show results</label>
-    <span class="muted" id="traceRef"></span>
+    <nav class="tabs" id="tabs">
+      <button data-tab="stream" class="on">Live audit stream</button>
+      <button data-tab="history">Mission history</button>
+      <button data-tab="wo">Work orders</button>
+      <button data-tab="safety">Safety log</button>
+      <button data-tab="outlook">Frost outlook</button>
+    </nav>
+    <label class="tabopt" data-for="stream"><input type="checkbox" id="showAll" checked> show results</label>
+    <span class="muted tabopt" data-for="stream" id="traceRef"></span>
+    <a class="tabopt hidden" data-for="wo" href="/api/work_orders.csv" download>Export CSV</a>
+    <span class="tabopt hidden" data-for="outlook"><select id="outlookSrc"><option value="scenario">selected scenario (synthetic)</option><option value="live">live Open-Meteo</option></select></span>
   </div>
-  <div id="stream"></div>
+  <div id="stream" class="tabpane"></div>
+  <div id="history" class="tabpane hidden"></div>
+  <div id="wo" class="tabpane hidden"></div>
+  <div id="safety" class="tabpane hidden"></div>
+  <div id="outlook" class="tabpane hidden"></div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

@@ -97,3 +97,4 @@ Linux/macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`, then the same `u
 - Phase 5 — README / AGENT / SAFETY written; clean-install test from a fresh copy: install 23 s, 94 tests in ~2.5 min,
   first mission < 1 min (found and fixed: console-script argv bug with spaces in the path; friendly error when no
   API key) — **TESTED**. Demo video and submission: human tasks.
+- Phase 6 (branch `feature/overnight-task`) - operator features from independent web + code research, see `docs/FEATURE_PLAN.md`: frost/black-ice outlook, treatment advisory, friction bands, mission history + replay, "why this road?" panel, audited work-order queue + CSV, shift hand-over report, network KPIs, safety log, CLI commands, review fixes - **TESTED**; agent decisions verified unchanged against `main`.

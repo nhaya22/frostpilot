@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -22,7 +22,8 @@ from frostpilot.config import get_settings
 from frostpilot.geo.network import load_from_settings
 from frostpilot.safety.killswitch import KillSwitch
 from frostpilot.scheduler import MissionManager, Scheduler, SchedulerConfig
-from frostpilot.storage.db import Database
+from frostpilot import operations as ops
+from frostpilot.storage.db import WORK_ORDER_TRANSITIONS, Database
 
 FRONTEND = Path(__file__).parent / "frontend"
 cfg = get_settings()
@@ -120,7 +121,7 @@ def state():
             "targets_latlng": {t: _ll(t) for t in (ctx.route.targets if ctx.route else [])},
             "blocked_edges": [_edge_latlng(e) for e in sorted(ctx.blocked_edges)],
             "inspected": sorted(ctx.inspected),
-            "observations": [o.model_dump(mode="json") for o in ctx.mission_obs.values()],
+            "observations": [ops._enrich_observation(o.model_dump(mode="json")) for o in ctx.mission_obs.values()],
             "data_quality": _quality_summary(ctx),
             "reports": list(ctx.reports.values()),
             "work_orders": [wo.model_dump(mode="json") | {"verified": k in ctx.verified_work_orders}
@@ -150,7 +151,7 @@ def _quality_summary(ctx) -> dict:
 
 @app.get("/api/events")
 def events(after: int = 0, mission_id: str | None = None, limit: int = 200):
-    rows = db.events(mission_id, after_id=after, limit=limit)
+    rows = db.events(mission_id, after_id=after, limit=max(1, min(limit, 1000)))
     return [{"id": r["id"], **json.loads(r["payload"])} for r in rows]
 
 
@@ -214,3 +215,88 @@ def configure_scheduler(req: SchedReq):
         raise HTTPException(400, "interval must be at least 30 s")
     scheduler.configure(enabled=req.enabled, interval_s=req.interval_s, scenario=req.scenario, policy=req.policy)
     return scheduler.snapshot()
+
+
+# ------------------------------------------------------------------ operator views (read-only except work-order status)
+@app.get("/api/missions")
+def missions(limit: int = 30):
+    return ops.mission_list(db, max(1, min(limit, 200)))
+
+
+@app.get("/api/missions/{mission_id}")
+def mission_detail(mission_id: str):
+    d = ops.mission_detail(db, mission_id)
+    if d is None:
+        raise HTTPException(404, "unknown mission")
+    return d
+
+
+@app.get("/api/missions/{mission_id}/report.md", response_class=PlainTextResponse)
+def mission_report(mission_id: str):
+    md = ops.mission_report_md(db, net, mission_id)
+    if md is None:
+        raise HTTPException(404, "unknown mission")
+    return PlainTextResponse(md, media_type="text/markdown",
+                             headers={"Content-Disposition": f'attachment; filename="frostpilot-{mission_id}.md"'})
+
+
+@app.get("/api/segments/{segment_id}")
+def segment(segment_id: str):
+    d = ops.segment_detail(db, net, cfg, segment_id)
+    if d is None:
+        raise HTTPException(404, "unknown segment")
+    return d
+
+
+@app.get("/api/kpis")
+def kpis():
+    return ops.network_kpis(db, net, cfg)
+
+
+@app.get("/api/work_orders")
+def work_orders(status: str | None = None, limit: int = 100):
+    return db.work_orders(max(1, min(limit, 1000)), status=status)
+
+
+@app.get("/api/work_orders.csv", response_class=PlainTextResponse)
+def work_orders_csv(status: str | None = None):
+    return PlainTextResponse(ops.work_orders_csv(db, net, status), media_type="text/csv",
+                             headers={"Content-Disposition": 'attachment; filename="frostpilot-work-orders.csv"'})
+
+
+class WorkOrderStatusReq(BaseModel):
+    status: str = Field(pattern=r"^(acknowledged|closed_resolved|dismissed)$")
+    note: str = Field(default="", max_length=300)
+    operator: str = Field(default="operator", pattern=r"^[A-Za-z0-9 ._-]{1,40}$")
+
+
+@app.post("/api/work_orders/{work_order_id}/status")
+def set_work_order_status(work_order_id: str, req: WorkOrderStatusReq):
+    """Operator lifecycle for sandbox work orders (human action, audited in operator_actions)."""
+    try:
+        return db.set_work_order_status(work_order_id, req.status, req.operator, req.note)
+    except KeyError:
+        raise HTTPException(404, "unknown work order")
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+
+
+@app.get("/api/work_orders/transitions")
+def work_order_transitions():
+    return {k: sorted(v) for k, v in WORK_ORDER_TRANSITIONS.items()}
+
+
+@app.get("/api/outlook")
+def frost_outlook(source: str = "scenario", scenario: str = "freezing_normal"):
+    """Frost / black-ice outlook (advisory). 'live' uses Open-Meteo (allowlisted); 'scenario' builds a synthetic
+    24 h curve from the scenario's weather."""
+    if source == "live":
+        try:
+            return ops.outlook(ops.live_outlook_hours(cfg), "Open-Meteo hourly forecast (real)")
+        except Exception as e:
+            raise HTTPException(502, f"live weather unavailable: {type(e).__name__}")
+    p = cfg.scenario_dir / f"{scenario}.json"
+    if not p.exists() or not scenario.replace("_", "").isalnum():
+        raise HTTPException(404, "unknown scenario")
+    w = json.loads(p.read_text())["weather"]
+    return ops.outlook(ops.synthetic_outlook(w), f"scenario {scenario} (synthetic curve)")

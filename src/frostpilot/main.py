@@ -116,6 +116,82 @@ def cmd_scenarios(a, cfg: Settings) -> int:
     return 0
 
 
+def cmd_missions(a, cfg: Settings) -> int:
+    from frostpilot import operations as ops
+    rows = ops.mission_list(Database(cfg.db_path), a.limit)
+    if not rows:
+        print("no missions recorded yet")
+    for m in rows:
+        print(f"{m['mission_id']:12s} {m['started_at'][:19]}  {m['scenario']:22s} {m['state']:9s} "
+              f"{(m['outcome'] or ''):16s} WOs={m['work_orders']} denials={m['denials']}")
+    return 0
+
+
+def _latest_mission_id(db: Database, mission_id: str | None) -> str | None:
+    if mission_id and mission_id != "latest":
+        return mission_id
+    rows = db.recent_missions(1)
+    return rows[0]["mission_id"] if rows else None
+
+
+def cmd_show(a, cfg: Settings) -> int:
+    from frostpilot import operations as ops
+    db = Database(cfg.db_path)
+    d = ops.mission_detail(db, _latest_mission_id(db, a.mission_id) or "")
+    if d is None:
+        print("unknown mission")
+        return 2
+    m = d["mission"]
+    print(f"{m['mission_id']} {m['scenario']} {m['state']}/{m['outcome']} started {m['started_at']}")
+    for st in d["steps"]:
+        print(f"  {st['ts'][11:19]} {st['from_state']} -> {st['to_state']} ({st['reason']})")
+    for o in d["observations"]:
+        if o["source_type"] == "rover_synthetic":
+            adv = (o.get("treatment_advice") or {}).get("action", "")
+            print(f"  rover {o['segment_id']} {o['surface_state']} friction {o['friction']} ({o['friction_band']}) {adv}")
+    for w in d["work_orders"]:
+        print(f"  WO {w['work_order_id']} {w['segment_id']} {w['priority']} {w['status']}")
+    print(f"  tool calls {d['tool_stats']['calls']}, denied {d['tool_stats']['denied']}")
+    return 0
+
+
+def cmd_report(a, cfg: Settings) -> int:
+    from frostpilot import operations as ops
+    db = Database(cfg.db_path)
+    md = ops.mission_report_md(db, load_from_settings(cfg), _latest_mission_id(db, a.mission_id) or "")
+    if md is None:
+        print("unknown mission")
+        return 2
+    if a.out:
+        pathlib.Path(a.out).write_text(md, encoding="utf-8")
+        print(f"wrote {a.out}")
+    else:
+        print(md)
+    return 0
+
+
+def cmd_work_orders(a, cfg: Settings) -> int:
+    from frostpilot import operations as ops
+    db = Database(cfg.db_path)
+    if a.csv:
+        text = ops.work_orders_csv(db, load_from_settings(cfg), a.status)
+        if a.out:
+            pathlib.Path(a.out).write_text(text, encoding="utf-8")
+            print(f"wrote {a.out}")
+        else:
+            print(text, end="")
+        return 0
+    for w in db.work_orders(200, status=a.status):
+        print(f"{w['work_order_id']}  {w['created_at'][:19]}  {w['segment_id']}  {w['priority']:6s} {w['status']}")
+    return 0
+
+
+def cmd_kpis(a, cfg: Settings) -> int:
+    from frostpilot import operations as ops
+    print(json.dumps(ops.network_kpis(Database(cfg.db_path), load_from_settings(cfg), cfg), indent=1))
+    return 0
+
+
 def cmd_serve(a, cfg: Settings) -> int:
     import uvicorn
     uvicorn.run("frostpilot.server:app", host=a.host, port=a.port, log_level="warning")
@@ -137,6 +213,18 @@ def cli(argv=None) -> int:
     rs.add_argument("--confirm", action="store_true")
     sub.add_parser("status")
     sub.add_parser("scenarios")
+    ms = sub.add_parser("missions", help="list recent missions")
+    ms.add_argument("--limit", type=int, default=20)
+    sh = sub.add_parser("show", help="show one mission (default: latest)")
+    sh.add_argument("mission_id", nargs="?", default="latest")
+    rp = sub.add_parser("report", help="shift hand-over report for a mission (Markdown)")
+    rp.add_argument("mission_id", nargs="?", default="latest")
+    rp.add_argument("--out", default=None)
+    wo = sub.add_parser("work-orders", help="list or export sandbox work orders")
+    wo.add_argument("--status", default=None)
+    wo.add_argument("--csv", action="store_true")
+    wo.add_argument("--out", default=None)
+    sub.add_parser("kpis", help="network status KPIs")
     sv = sub.add_parser("serve")
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
@@ -154,7 +242,8 @@ def cli(argv=None) -> int:
               file=sys.stderr)
         return 2
     return {"run": cmd_run, "stop": cmd_stop, "reset-estop": cmd_reset, "status": cmd_status,
-            "scenarios": cmd_scenarios, "serve": cmd_serve}[a.cmd](a, cfg)
+            "scenarios": cmd_scenarios, "serve": cmd_serve, "missions": cmd_missions, "show": cmd_show,
+            "report": cmd_report, "work-orders": cmd_work_orders, "kpis": cmd_kpis}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

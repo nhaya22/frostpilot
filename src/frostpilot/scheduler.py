@@ -97,12 +97,15 @@ class Scheduler:
         self._next = 0.0  # first enabled tick runs immediately
 
     def configure(self, **kw) -> None:
+        before = (self.cfg.enabled, self.cfg.scenario, self.cfg.policy)
         for k, v in kw.items():
             if v is not None and hasattr(self.cfg, k):
                 setattr(self.cfg, k, v)
         self.status.enabled, self.status.interval_s = self.cfg.enabled, self.cfg.interval_s
         self.status.scenario, self.status.policy = self.cfg.scenario, self.cfg.policy
-        self._next = 0.0  # first enabled tick runs immediately
+        if (self.cfg.enabled, self.cfg.scenario, self.cfg.policy) != before:
+            self._next = 0.0  # newly enabled or different job: first tick runs immediately
+        # changing only the interval keeps the next planned run instead of starting one now
         self.m.db.set_kv("scheduler", self.snapshot())
 
     def snapshot(self) -> dict:
@@ -114,6 +117,7 @@ class Scheduler:
     def _note(self, msg: str) -> None:
         self.status.last_decision = msg
         self.status.history.append({"at": utcnow().isoformat(timespec="seconds"), "decision": msg})
+        del self.status.history[:-50]       # bounded in memory
         self.m.db.set_kv("scheduler", self.snapshot())
 
     def tick(self, now: float | None = None) -> str | None:

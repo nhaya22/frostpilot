@@ -67,6 +67,27 @@ From a clean copy: install 23 s, all tests 143 s, first mission under a minute.
 The dashboard's bottom panel, the **Live audit stream**, shows each of these steps as it happens: the model's
 choice, the safety gateway's verdict and the tool's result.
 
+## Operator tools (dashboard, API and CLI)
+These help the human supervisor; none of them is available to the agent, and none changes the agent's decisions.
+* **Why this road?** Click any road on the map to see its score broken into weather risk, uncertainty, importance,
+  proximity and "unverified hazard report", its rank among all roads, the reasons, the rover's readings and its work
+  orders (`GET /api/segments/{id}`).
+* **Mission history and replay:** every mission is listed; replay draws its planned route, the rover's actual path
+  and the readings on the map, and shows that mission's audit stream (`frostpilot missions`, `frostpilot show`).
+* **Work-order queue:** acknowledge, close or dismiss sandbox work orders. Each action is recorded in an
+  append-only operator log, and orders stay locked while the mission that created them is running. Export as CSV
+  (`frostpilot work-orders --csv`).
+* **Shift hand-over report** per mission (Markdown): roads inspected, readings, treatment advice, work orders,
+  open items, safety denials (`frostpilot report latest`).
+* **Treatment advice and friction bands** on every verified hazard, for example "plow first; apply salt (NaCl),
+  pre-wetted", or abrasives below about −12 °C. Constants are sourced in `src/frostpilot/decision_support.py`.
+  This is advisory screening guidance only.
+* **Frost / black-ice outlook (24 h):** the estimated road and bridge-deck surface temperature against the dew point,
+  with frost and ice windows shaded. It uses live Open-Meteo data or a synthetic curve for scenarios.
+* **Network status:** header counts of verified hazards, verified clear and unverified roads, and open work orders.
+  The map can colour roads by time since the rover last checked them (`frostpilot kpis`).
+* **Safety log:** every refusal by the gateway or the notice extractor.
+
 ## Safety in one paragraph
 The model can only call 14 narrow tools, and every call passes a gateway that checks the emergency stop, budgets,
 the tool allowlist, argument schemas, the mission state machine and tool preconditions. There is no tool to

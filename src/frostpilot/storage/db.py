@@ -55,9 +55,20 @@ CREATE TABLE IF NOT EXISTS policy_violations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, mission_id TEXT, ts TEXT, tool TEXT, arguments TEXT, rule TEXT, detail TEXT
 );
 CREATE TABLE IF NOT EXISTS scheduler_state (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS mission_snapshots (
+  mission_id TEXT PRIMARY KEY, ts TEXT, payload TEXT    -- weather, candidates, route, rover path at mission end
+);
+CREATE TABLE IF NOT EXISTS operator_actions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT, operator TEXT, target_type TEXT, target_id TEXT,
+  action TEXT, from_status TEXT, to_status TEXT, note TEXT
+);
 """
 
-APPEND_ONLY = ["observations", "tool_calls", "agent_events", "policy_violations", "mission_steps"]
+APPEND_ONLY = ["observations", "tool_calls", "agent_events", "policy_violations", "mission_steps",
+               "mission_snapshots", "operator_actions"]
+# operator work-order lifecycle (sandbox): the agent only ever creates 'sandbox_open'
+WORK_ORDER_TRANSITIONS = {"sandbox_open": {"acknowledged", "dismissed"},
+                          "acknowledged": {"closed_resolved", "dismissed"}}
 
 
 def _iso(d: datetime | None) -> str | None:
@@ -206,8 +217,64 @@ class Database:
         r = self._q("SELECT * FROM work_orders WHERE segment_id=? AND mission_id=?", (segment_id, mission_id))
         return r[0] if r else None
 
-    def work_orders(self, limit: int = 50) -> list[dict]:
-        return self._q("SELECT * FROM work_orders ORDER BY created_at DESC LIMIT ?", (limit,))
+    def work_orders(self, limit: int = 50, status: str | None = None, mission_id: str | None = None) -> list[dict]:
+        sql, params = "SELECT * FROM work_orders WHERE 1=1", []
+        if status:
+            sql, params = sql + " AND status=?", params + [status]
+        if mission_id:
+            sql, params = sql + " AND mission_id=?", params + [mission_id]
+        return self._q(sql + " ORDER BY created_at DESC LIMIT ?", tuple(params + [limit]))
+
+    def set_work_order_status(self, work_order_id: str, to_status: str, operator: str, note: str) -> dict:
+        """Operator lifecycle step, recorded in the append-only operator_actions table.
+
+        Only allowed once the mission that created the order has ended (the agent verifies its own orders while the
+        mission runs), and only along WORK_ORDER_TRANSITIONS. Raises ValueError otherwise."""
+        with self._lock:
+            wo = self.get_work_order(work_order_id)
+            if wo is None:
+                raise KeyError(work_order_id)
+            m = self.get_mission(wo["mission_id"])
+            if m and m["active"]:
+                raise ValueError("the mission that created this work order is still running")
+            if to_status not in WORK_ORDER_TRANSITIONS.get(wo["status"], set()):
+                raise ValueError(f"cannot move a work order from '{wo['status']}' to '{to_status}'")
+            self.conn.execute("BEGIN IMMEDIATE")
+            try:
+                self.conn.execute("UPDATE work_orders SET status=? WHERE work_order_id=?", (to_status, work_order_id))
+                self.conn.execute("INSERT INTO operator_actions(ts,operator,target_type,target_id,action,from_status,"
+                                  "to_status,note) VALUES(?,?,?,?,?,?,?,?)",
+                                  (_iso(utcnow()), operator, "work_order", work_order_id, f"set_status:{to_status}",
+                                   wo["status"], to_status, note))
+                self.conn.execute("COMMIT")
+            except Exception:
+                self.conn.execute("ROLLBACK")
+                raise
+            return self.get_work_order(work_order_id)
+
+    def operator_actions(self, target_id: str | None = None, limit: int = 200) -> list[dict]:
+        if target_id:
+            return self._q("SELECT * FROM operator_actions WHERE target_id=? ORDER BY id", (target_id,))
+        return self._q("SELECT * FROM operator_actions ORDER BY id DESC LIMIT ?", (limit,))
+
+    # ------------------------------------------------------------------ mission history
+    def save_snapshot(self, mission_id: str, payload: dict) -> None:
+        self._tx("INSERT OR IGNORE INTO mission_snapshots(mission_id,ts,payload) VALUES(?,?,?)",
+                 (mission_id, _iso(utcnow()), json.dumps(payload, default=str)))
+
+    def get_snapshot(self, mission_id: str) -> dict | None:
+        r = self._q("SELECT payload FROM mission_snapshots WHERE mission_id=?", (mission_id,))
+        return json.loads(r[0]["payload"]) if r else None
+
+    def mission_steps(self, mission_id: str) -> list[dict]:
+        return self._q("SELECT * FROM mission_steps WHERE mission_id=? ORDER BY id", (mission_id,))
+
+    def tool_calls(self, mission_id: str) -> list[dict]:
+        return self._q("SELECT * FROM tool_calls WHERE mission_id=? ORDER BY id", (mission_id,))
+
+    def segment_observations(self, segment_id: str, limit: int = 30) -> list[dict]:
+        return self._q("SELECT * FROM observations WHERE segment_id=? ORDER BY observed_at DESC LIMIT ?",
+                       (segment_id, limit))
 
     # ------------------------------------------------------------------ audit
     def log_tool_call(self, mission_id: str, call_id: str, tool: str, args: dict, ok: bool, denied: bool,
