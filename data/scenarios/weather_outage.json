@@ -1,0 +1,78 @@
+{
+  "name": "weather_outage",
+  "description": "Weather API times out on the first two attempts (transient outage).",
+  "data_notice": "Real OSM road geometry; ALL conditions, stations, reports, obstacles and failures are synthetic.",
+  "weather": {
+    "air_temp_c": -2.0,
+    "precipitation_mm": 0.5,
+    "snowfall_cm": 0.6,
+    "weather_code": 71,
+    "forecast_min_temp_c": -5.0
+  },
+  "weather_failures": 2,
+  "stations": [
+    {
+      "source_id": "RWIS-WHYTE",
+      "segment_id": "SEG-0506",
+      "age_h": 0.5,
+      "surface_state": "wet",
+      "surface_temp_c": -0.5,
+      "friction": 0.62
+    }
+  ],
+  "external_reports": [],
+  "hidden_conditions": {
+    "SEG-0473": {
+      "surface_state": "ice",
+      "surface_temp_c": -3.6,
+      "friction": 0.24
+    },
+    "SEG-0151": {
+      "surface_state": "ice",
+      "surface_temp_c": -4.1,
+      "friction": 0.22
+    },
+    "SEG-0086": {
+      "surface_state": "slush",
+      "surface_temp_c": -1.0,
+      "friction": 0.45
+    },
+    "SEG-0493": {
+      "surface_state": "snow",
+      "surface_temp_c": -2.5,
+      "friction": 0.33
+    },
+    "SEG-0467": {
+      "surface_state": "snow",
+      "surface_temp_c": -2.2,
+      "friction": 0.38
+    },
+    "SEG-0475": {
+      "surface_state": "wet",
+      "surface_temp_c": -0.4,
+      "friction": 0.52
+    },
+    "SEG-0442": {
+      "surface_state": "snow",
+      "surface_temp_c": -2.0,
+      "friction": 0.36
+    }
+  },
+  "obstacles": [],
+  "arrival_failures": {},
+  "default_condition": {
+    "surface_state": "wet",
+    "surface_temp_c": -0.8,
+    "friction": 0.55
+  },
+  "segment_names": {
+    "SEG-0086": "105 Street NW (bridge)",
+    "SEG-0151": "109 Street NW (bridge)",
+    "SEG-0442": "River Valley Road NW",
+    "SEG-0467": "Saskatchewan Drive NW",
+    "SEG-0473": "Saskatchewan Drive NW (bridge)",
+    "SEG-0475": "Saskatchewan Drive NW",
+    "SEG-0493": "Walterdale Hill NW",
+    "SEG-0506": "Whyte Avenue NW"
+  }
+}

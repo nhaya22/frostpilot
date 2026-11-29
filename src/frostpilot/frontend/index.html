@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrostPilot Operations</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">❄</div>
+    <div><div class="title">FrostPilot</div><div class="sub">Autonomous winter-road inspection · operations console</div></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="estop-wrap">
+    <button id="estop" class="estop" title="Emergency stop: halts the rover, cancels pending tool calls, blocks new missions">EMERGENCY STOP</button>
+    <button id="reset" class="reset hidden">Reset stop…</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <aside class="left">
+    <section>
+      <h2>Trigger</h2>
+      <label>Scenario <select id="scenario"></select></label>
+      <div class="desc" id="scenarioDesc"></div>
+      <div class="row">
+        <label>Policy <select id="policy"><option value="llm">LLM agent</option><option value="deterministic">Deterministic test</option></select></label>
+        <label>Weather <select id="weather"><option value="scenario">Scenario (synthetic)</option><option value="live">Live Open-Meteo</option></select></label>
+      </div>
+      <button id="start" class="primary">Start autonomous run</button>
+      <div class="sched">
+        <label><input type="checkbox" id="schedOn"> Scheduled monitoring every</label>
+        <input type="number" id="schedInt" value="300" min="30" step="30"> s
+        <div class="muted" id="schedStatus"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Weather <span class="tag" id="wxTag"></span></h2>
+      <div id="weatherBox" class="kv muted">No mission yet</div>
+    </section>
+    <section class="grow">
+      <h2>Inspection candidates</h2>
+      <div class="formula">P = 0.40·R + 0.35·U + 0.15·I + 0.10·D + 0.15·E <span class="muted">(screening heuristic)</span></div>
+      <table id="cands"><thead><tr><th>Segment</th><th>P</th><th>R</th><th>U</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+    <section>
+      <h2>Data quality</h2>
+      <div id="dq" class="muted">—</div>
+    </section>
+  </aside>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="simlabel">SIMULATED rover &amp; surface readings · real Edmonton road geometry (OSM)</div>
+    <div class="legend">
+      <div><i class="l l-hazard"></i>Verified hazard</div>
+      <div><i class="l l-clear"></i>Verified clear</div>
+      <div><i class="l l-prio"></i>High screening priority</div>
+      <div><i class="l l-unc"></i>High uncertainty</div>
+      <div><i class="l l-route"></i>Planned route</div>
+      <div><i class="l l-path"></i>Rover path</div>
+      <div><i class="l l-block"></i>Blocked edge</div>
+    </div>
+  </div>
+
+  <aside class="right">
+    <section>
+      <h2>Mission <span class="tag" id="stateTag">IDLE</span></h2>
+      <div id="missionBox" class="kv muted">Waiting for trigger</div>
+      <div class="decision" id="decision"></div>
+      <div id="budget"></div>
+    </section>
+    <section>
+      <h2>Rover <span class="tag sim">SIM</span></h2>
+      <div id="roverBox" class="kv muted">—</div>
+    </section>
+    <section class="grow">
+      <h2>Observations</h2>
+      <div id="obsBox" class="list muted">None yet</div>
+      <h2>Work orders <span class="tag">sandbox</span></h2>
+      <div id="woBox" class="list muted">None</div>
+      <h2>External reports <span class="tag warn">untrusted</span></h2>
+      <div id="repBox" class="list muted">None</div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="streamhead">
+    <h2>Live audit stream</h2>
+    <label><input type="checkbox" id="showAll" checked> show results</label>
+    <span class="muted" id="traceRef"></span>
+  </div>
+  <div id="stream"></div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

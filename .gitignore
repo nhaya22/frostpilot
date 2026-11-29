@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# runtime state
+*.db
+*.db-journal
+*.sqlite
+runtime/
+/traces/
+
+# raw third-party downloads (fetched by scripts, not redistributed)
+data/raw/
+trap-pack-source/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+# Agentware 2026 submission metadata
+name = "FrostPilot"
+track = "Open Track"
+pitch = "An autonomous geospatial agent that finds winter-road monitoring gaps, dispatches a simulated inspection rover, recovers from blocked routes and files verified sandbox maintenance work orders."
+license = "MIT"
+partner_challenges = []

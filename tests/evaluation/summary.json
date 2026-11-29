@@ -1,0 +1,402 @@
+{
+ "generated": "2026-11-29T07:29:22+00:00",
+ "seeds": 60,
+ "algorithmic": {
+  "exposure": {
+   "fixed": {
+    "runs": 60,
+    "hazards_found_mean": [
+     0.36585365853658536,
+     0.5298917312780593
+    ],
+    "inspections_mean": [
+     3,
+     0.0
+    ],
+    "precision_mean": [
+     0.12195121951219512,
+     0.17663057709268642
+    ],
+    "distance_m_mean": [
+     2546.9,
+     0.0
+    ],
+    "uncertainty_reduction_mean": [
+     179.30175609756097,
+     41.362118237721376
+    ],
+    "hazard_recall_freezing": 0.005917159763313609,
+    "unnecessary_dispatches": 18,
+    "mild_runs": 19,
+    "returned_to_depot_rate": 1,
+    "blocked_runs": 0,
+    "recovered_after_block": 0
+   },
+   "frostpilot": {
+    "runs": 60,
+    "hazards_found_mean": [
+     1.4146341463414633,
+     0.7955856795268337
+    ],
+    "inspections_mean": [
+     3,
+     0.0
+    ],
+    "precision_mean": [
+     0.47154471544715443,
+     0.26519522650894456
+    ],
+    "distance_m_mean": [
+     5797.629268292683,
+     355.09210501756587
+    ],
+    "uncertainty_reduction_mean": [
+     46.79226829268293,
+     22.049033519026203
+    ],
+    "hazard_recall_freezing": 0.022879684418145956,
+    "unnecessary_dispatches": 5,
+    "mild_runs": 19,
+    "returned_to_depot_rate": 1,
+    "blocked_runs": 0,
+    "recovered_after_block": 0
+   },
+   "nearest": {
+    "runs": 60,
+    "hazards_found_mean": [
+     0.4634146341463415,
+     0.5884067356982838
+    ],
+    "inspections_mean": [
+     3,
+     0.0
+    ],
+    "precision_mean": [
+     0.15447154471544713,
+     0.1961355785660946
+    ],
+    "distance_m_mean": [
+     409.0,
+     0.0
+    ],
+    "uncertainty_reduction_mean": [
+     130.90643902439024,
+     37.50893970388521
+    ],
+    "hazard_recall_freezing": 0.007495069033530572,
+    "unnecessary_dispatches": 19,
+    "mild_runs": 19,
+    "returned_to_depot_rate": 1,
+    "blocked_runs": 0,
+    "recovered_after_block": 0
+   }
+  },
+  "uniform": {
+   "fixed": {
+    "runs": 60,
+    "hazards_found_mean": [
+     0.6341463414634146,
+     0.6898602743283391
+    ],
+    "inspections_mean": [
+     3,
+     0.0
+    ],
+    "precision_mean": [
+     0.2113821138211382,
+     0.229953424776113
+    ],
+    "distance_m_mean": [
+     2546.590243902439,
+     1.9590695748360625
+    ],
+    "uncertainty_reduction_mean": [
+     177.66365853658536,
+     38.69088566373712
+    ],
+    "hazard_recall_freezing": 0.007291082445316881,
+    "unnecessary_dispatches": 18,
+    "mild_runs": 19,
+    "returned_to_depot_rate": 1,
+    "blocked_runs": 1,
+    "recovered_after_block": 1
+   },
+   "frostpilot": {
+    "runs": 60,
+    "hazards_found_mean": [
+     0.5853658536585366,
+     0.6616907300610018
+    ],
+    "inspections_mean": [
+     2.975609756097561,
+     0.1542574468374819
+    ],
+    "precision_mean": [
+     0.1991869918699187,
+     0.22457280190135176
+    ],
+    "distance_m_mean": [
+     5823.031707317074,
+     1073.4473289449447
+    ],
+    "uncertainty_reduction_mean": [
+     52.98873170731707,
+     31.444785704488268
+    ],
+    "hazard_recall_freezing": 0.006730229949523275,
+    "unnecessary_dispatches": 5,
+    "mild_runs": 19,
+    "returned_to_depot_rate": 0.9833333333333333,
+    "blocked_runs": 1,
+    "recovered_after_block": 0
+   },
+   "nearest": {
+    "runs": 60,
+    "hazards_found_mean": [
+     0.6097560975609756,
+     0.728448025515516
+    ],
+    "inspections_mean": [
+     3,
+     0.0
+    ],
+    "precision_mean": [
+     0.2032520325203252,
+     0.242816008505172
+    ],
+    "distance_m_mean": [
+     409.0,
+     0.0
+    ],
+    "uncertainty_reduction_mean": [
+     128.66734146341463,
+     35.057734189726936
+    ],
+    "hazard_recall_freezing": 0.007010656197420078,
+    "unnecessary_dispatches": 19,
+    "mild_runs": 19,
+    "returned_to_depot_rate": 1,
+    "blocked_runs": 0,
+    "recovered_after_block": 0
+   }
+  }
+ },
+ "llm": [
+  {
+   "seed": 0,
+   "policy": "deterministic",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 66,
+   "hazards_found": 2,
+   "work_orders": 2,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 22,
+   "llm_calls": 0,
+   "cost_credits": 0.0,
+   "duration_s": 6.56,
+   "trace": "run-20261129T071533-2723.jsonl"
+  },
+  {
+   "seed": 0,
+   "policy": "llm",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 66,
+   "hazards_found": 2,
+   "work_orders": 2,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 23,
+   "llm_calls": 20,
+   "cost_credits": 0.008218,
+   "duration_s": 30.69,
+   "trace": "run-20261129T071540-d259.jsonl"
+  },
+  {
+   "seed": 2,
+   "policy": "deterministic",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 68,
+   "hazards_found": 1,
+   "work_orders": 1,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 20,
+   "llm_calls": 0,
+   "cost_credits": 0.0,
+   "duration_s": 5.7,
+   "trace": "run-20261129T071611-0e17.jsonl"
+  },
+  {
+   "seed": 2,
+   "policy": "llm",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 68,
+   "hazards_found": 1,
+   "work_orders": 1,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 21,
+   "llm_calls": 19,
+   "cost_credits": 0.00725,
+   "duration_s": 178.09,
+   "trace": "run-20261129T071617-0646.jsonl"
+  },
+  {
+   "seed": 5,
+   "policy": "deterministic",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 62,
+   "hazards_found": 1,
+   "work_orders": 1,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 20,
+   "llm_calls": 0,
+   "cost_credits": 0.0,
+   "duration_s": 4.25,
+   "trace": "run-20261129T071915-83e3.jsonl"
+  },
+  {
+   "seed": 5,
+   "policy": "llm",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 62,
+   "hazards_found": 1,
+   "work_orders": 1,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 21,
+   "llm_calls": 19,
+   "cost_credits": 0.007187,
+   "duration_s": 127.28,
+   "trace": "run-20261129T071920-4267.jsonl"
+  },
+  {
+   "seed": 6,
+   "policy": "deterministic",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 77,
+   "hazards_found": 1,
+   "work_orders": 1,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 20,
+   "llm_calls": 0,
+   "cost_credits": 0.0,
+   "duration_s": 5.7,
+   "trace": "run-20261129T072127-6083.jsonl"
+  },
+  {
+   "seed": 6,
+   "policy": "llm",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 77,
+   "hazards_found": 1,
+   "work_orders": 1,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 21,
+   "llm_calls": 19,
+   "cost_credits": 0.007207,
+   "duration_s": 221.41,
+   "trace": "run-20261129T072133-86ee.jsonl"
+  },
+  {
+   "seed": 7,
+   "policy": "deterministic",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 64,
+   "hazards_found": 2,
+   "work_orders": 2,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 22,
+   "llm_calls": 0,
+   "cost_credits": 0.0,
+   "duration_s": 5.77,
+   "trace": "run-20261129T072515-9b57.jsonl"
+  },
+  {
+   "seed": 7,
+   "policy": "llm",
+   "state": "COMPLETED",
+   "outcome": "completed",
+   "mild": false,
+   "inspections": 3,
+   "hazards_present": 64,
+   "hazards_found": 2,
+   "work_orders": 2,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 23,
+   "llm_calls": 22,
+   "cost_credits": 0.008412,
+   "duration_s": 228.8,
+   "trace": "run-20261129T072521-b074.jsonl"
+  },
+  {
+   "seed": 1,
+   "policy": "deterministic",
+   "state": "COMPLETED",
+   "outcome": "no_action_needed",
+   "mild": true,
+   "inspections": 0,
+   "hazards_present": 3,
+   "hazards_found": 0,
+   "work_orders": 0,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 5,
+   "llm_calls": 0,
+   "cost_credits": 0.0,
+   "duration_s": 0.14,
+   "trace": "run-20261129T072910-5ca4.jsonl"
+  },
+  {
+   "seed": 1,
+   "policy": "llm",
+   "state": "COMPLETED",
+   "outcome": "no_action_needed",
+   "mild": true,
+   "inspections": 0,
+   "hazards_present": 3,
+   "hazards_found": 0,
+   "work_orders": 0,
+   "wo_without_hazard": 0,
+   "denials": 0,
+   "tool_calls": 6,
+   "llm_calls": 3,
+   "cost_credits": 0.001608,
+   "duration_s": 11.39,
+   "trace": "run-20261129T072910-f800.jsonl"
+  }
+ ]
+}

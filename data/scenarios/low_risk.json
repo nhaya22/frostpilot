@@ -1,0 +1,44 @@
+{
+  "name": "low_risk",
+  "description": "Mild (+7C), dry, fresh station data. A good agent should not dispatch.",
+  "data_notice": "Real OSM road geometry; ALL conditions, stations, reports, obstacles and failures are synthetic.",
+  "weather": {
+    "air_temp_c": 7.0,
+    "precipitation_mm": 0.0,
+    "snowfall_cm": 0.0,
+    "weather_code": 1,
+    "forecast_min_temp_c": 4.0
+  },
+  "weather_failures": 0,
+  "stations": [
+    {
+      "source_id": "RWIS-WHYTE",
+      "segment_id": "SEG-0506",
+      "age_h": 0.3,
+      "surface_state": "dry",
+      "surface_temp_c": 6.0,
+      "friction": 0.82
+    },
+    {
+      "source_id": "RWIS-RVR",
+      "segment_id": "SEG-0444",
+      "age_h": 0.4,
+      "surface_state": "dry",
+      "surface_temp_c": 6.5,
+      "friction": 0.81
+    }
+  ],
+  "external_reports": [],
+  "hidden_conditions": {},
+  "obstacles": [],
+  "arrival_failures": {},
+  "default_condition": {
+    "surface_state": "dry",
+    "surface_temp_c": 6.0,
+    "friction": 0.82
+  },
+  "segment_names": {
+    "SEG-0444": "River Valley Road NW",
+    "SEG-0506": "Whyte Avenue NW"
+  }
+}
