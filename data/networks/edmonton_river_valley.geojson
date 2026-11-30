@@ -8,2050 +8,2366 @@
   "osm_base_timestamp": "2026-06-01T08:52:28Z",
   "elevation_source": "NRCan HRDEM LiDAR DTM AB-Edmonton-1m (2018, bare earth), 2 m overview, bilinear. grade_pct = least-squares slope over max(60 m, segment length) of the same street centred on the segment; omitted for bridges and next to abutments",
   "elevation_attribution": "Contains information licensed under the Open Government Licence - Canada: Natural Resources Canada, High Resolution Digital Elevation Model (HRDEM), AB-Edmonton-1m LiDAR DTM (2018)",
+  "bbox_s_w_n_e": [
+   53.512,
+   -113.525,
+   53.536,
+   -113.488
+  ],
+  "highway_classes": [
+   "motorway",
+   "trunk",
+   "primary",
+   "secondary",
+   "tertiary",
+   "unclassified",
+   "residential",
+   "living_street",
+   "service",
+   "motorway_link",
+   "trunk_link",
+   "primary_link",
+   "secondary_link",
+   "tertiary_link"
+  ],
+  "synthetic": false,
+  "processing": "split at shared OSM nodes; merged attribute-identical chains; pieces at least half inside the bbox; dropped pieces absent from the City of Edmonton public road centrelines (median offset > 15 m, 8 m for service ways); largest strongly connected component (one-way aware); re-merged",
   "excluded_not_in_city_network": [
    {
     "name": "unnamed service",
     "osm_way_ids": [
      27259074
     ],
-    "median_offset_m": 32.3
+    "median_offset_m": 32.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      27259226
     ],
-    "median_offset_m": 16.6
+    "median_offset_m": 16.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      27259239
     ],
-    "median_offset_m": 98.3
+    "median_offset_m": 98.3,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      31678917
     ],
-    "median_offset_m": 54.4
+    "median_offset_m": 54.4,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      31678917
     ],
-    "median_offset_m": 106.3
+    "median_offset_m": 106.3,
+    "highway": "unclassified"
    },
    {
     "name": "106 Street NW",
     "osm_way_ids": [
      31688313
     ],
-    "median_offset_m": 50.5
+    "median_offset_m": 50.5,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      51066618
     ],
-    "median_offset_m": 129.3
+    "median_offset_m": 129.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      51066619
     ],
-    "median_offset_m": 181.6
+    "median_offset_m": 181.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      51066619
     ],
-    "median_offset_m": 201.9
+    "median_offset_m": 201.9,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      51281374
     ],
-    "median_offset_m": 54.0
+    "median_offset_m": 54.0,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      51281374
     ],
-    "median_offset_m": 122.2
+    "median_offset_m": 122.2,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      65594561
     ],
-    "median_offset_m": 26.2
+    "median_offset_m": 26.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      118119001
     ],
-    "median_offset_m": 14.3
+    "median_offset_m": 14.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      157650783
     ],
-    "median_offset_m": 28.9
+    "median_offset_m": 28.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      166527756
     ],
-    "median_offset_m": 40.2
+    "median_offset_m": 40.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      166537228
     ],
-    "median_offset_m": 19.6
+    "median_offset_m": 19.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      166537230
     ],
-    "median_offset_m": 13.0
+    "median_offset_m": 13.0,
+    "highway": "service"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 25.9
+    "median_offset_m": 25.9,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 58.9
+    "median_offset_m": 58.9,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 85.9
+    "median_offset_m": 85.9,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 112.1
+    "median_offset_m": 112.1,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 132.3
+    "median_offset_m": 132.3,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 105.7
+    "median_offset_m": 105.7,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 92.5
+    "median_offset_m": 92.5,
+    "highway": "tertiary"
    },
    {
     "name": "83 Avenue NW",
     "osm_way_ids": [
      183696028
     ],
-    "median_offset_m": 64.3
+    "median_offset_m": 64.3,
+    "highway": "tertiary"
    },
    {
     "name": "89 Avenue NW",
     "osm_way_ids": [
      183696034
     ],
-    "median_offset_m": 92.7
+    "median_offset_m": 92.7,
+    "highway": "residential"
    },
    {
     "name": "unnamed living_street",
     "osm_way_ids": [
      183700141
     ],
-    "median_offset_m": 26.2
+    "median_offset_m": 26.2,
+    "highway": "living_street"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      200636330
     ],
-    "median_offset_m": 21.2
+    "median_offset_m": 21.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      203603103
     ],
-    "median_offset_m": 81.7
+    "median_offset_m": 81.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 107.8
+    "median_offset_m": 107.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 73.0
+    "median_offset_m": 73.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 61.1
+    "median_offset_m": 61.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 68.4
+    "median_offset_m": 68.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 86.2
+    "median_offset_m": 86.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 128.6
+    "median_offset_m": 128.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 197.5
+    "median_offset_m": 197.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624715
     ],
-    "median_offset_m": 237.3
+    "median_offset_m": 237.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624723
     ],
-    "median_offset_m": 184.8
+    "median_offset_m": 184.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624723
     ],
-    "median_offset_m": 142.9
+    "median_offset_m": 142.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624723
     ],
-    "median_offset_m": 128.7
+    "median_offset_m": 128.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624724
     ],
-    "median_offset_m": 116.1
+    "median_offset_m": 116.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      219624724
     ],
-    "median_offset_m": 195.1
+    "median_offset_m": 195.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      226590750
     ],
-    "median_offset_m": 12.2
+    "median_offset_m": 12.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      226879921
     ],
-    "median_offset_m": 40.0
+    "median_offset_m": 40.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      228098599
     ],
-    "median_offset_m": 40.3
+    "median_offset_m": 40.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      317630096
     ],
-    "median_offset_m": 231.3
+    "median_offset_m": 231.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      322567357
     ],
-    "median_offset_m": 26.3
+    "median_offset_m": 26.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      328042810
     ],
-    "median_offset_m": 80.9
+    "median_offset_m": 80.9,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      328069658
     ],
-    "median_offset_m": 22.3
+    "median_offset_m": 22.3,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      328069659
     ],
-    "median_offset_m": 27.2
+    "median_offset_m": 27.2,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      328069660
     ],
-    "median_offset_m": 49.3
+    "median_offset_m": 49.3,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      328069660
     ],
-    "median_offset_m": 43.4
+    "median_offset_m": 43.4,
+    "highway": "unclassified"
    },
    {
     "name": "111 Street NW",
     "osm_way_ids": [
      336151606
     ],
-    "median_offset_m": 50.0
+    "median_offset_m": 50.0,
+    "highway": "tertiary"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      372296404
     ],
-    "median_offset_m": 45.1
+    "median_offset_m": 45.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680076
     ],
-    "median_offset_m": 57.7
+    "median_offset_m": 57.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680076
     ],
-    "median_offset_m": 111.5
+    "median_offset_m": 111.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680076
     ],
-    "median_offset_m": 110.2
+    "median_offset_m": 110.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680076
     ],
-    "median_offset_m": 69.2
+    "median_offset_m": 69.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680085
     ],
-    "median_offset_m": 26.4
+    "median_offset_m": 26.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680086
     ],
-    "median_offset_m": 106.2
+    "median_offset_m": 106.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      380680087
     ],
-    "median_offset_m": 93.3
+    "median_offset_m": 93.3,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      380680088
     ],
-    "median_offset_m": 128.3
+    "median_offset_m": 128.3,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      380680090
     ],
-    "median_offset_m": 83.1
+    "median_offset_m": 83.1,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      384774632
     ],
-    "median_offset_m": 92.5
+    "median_offset_m": 92.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      384774634
     ],
-    "median_offset_m": 57.9
+    "median_offset_m": 57.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      384774635
     ],
-    "median_offset_m": 70.0
+    "median_offset_m": 70.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      389489047
     ],
-    "median_offset_m": 15.4
+    "median_offset_m": 15.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      426511371
     ],
-    "median_offset_m": 10.2
+    "median_offset_m": 10.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      426511372
     ],
-    "median_offset_m": 12.9
+    "median_offset_m": 12.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      426511374
     ],
-    "median_offset_m": 20.0
+    "median_offset_m": 20.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      426511375
     ],
-    "median_offset_m": 14.6
+    "median_offset_m": 14.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      426511376
     ],
-    "median_offset_m": 35.1
+    "median_offset_m": 35.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      426516036
     ],
-    "median_offset_m": 23.4
+    "median_offset_m": 23.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      430133645
     ],
-    "median_offset_m": 9.8
+    "median_offset_m": 9.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      430133646
     ],
-    "median_offset_m": 9.7
+    "median_offset_m": 9.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      430135430
     ],
-    "median_offset_m": 13.0
+    "median_offset_m": 13.0,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      432827029
     ],
-    "median_offset_m": 122.6
+    "median_offset_m": 122.6,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432827030
     ],
-    "median_offset_m": 85.8
+    "median_offset_m": 85.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432828831
     ],
-    "median_offset_m": 87.2
+    "median_offset_m": 87.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432828832
     ],
-    "median_offset_m": 93.0
+    "median_offset_m": 93.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432828833
     ],
-    "median_offset_m": 122.3
+    "median_offset_m": 122.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432828834
     ],
-    "median_offset_m": 109.0
+    "median_offset_m": 109.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432828834
     ],
-    "median_offset_m": 111.8
+    "median_offset_m": 111.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432830404
     ],
-    "median_offset_m": 11.4
+    "median_offset_m": 11.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432830408
     ],
-    "median_offset_m": 18.2
+    "median_offset_m": 18.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432830409
     ],
-    "median_offset_m": 65.3
+    "median_offset_m": 65.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432830411
     ],
-    "median_offset_m": 98.1
+    "median_offset_m": 98.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432830412
     ],
-    "median_offset_m": 11.6
+    "median_offset_m": 11.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      432830414
     ],
-    "median_offset_m": 10.7
+    "median_offset_m": 10.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      439747590
     ],
-    "median_offset_m": 12.7
+    "median_offset_m": 12.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451045475
     ],
-    "median_offset_m": 129.3
+    "median_offset_m": 129.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451045475
     ],
-    "median_offset_m": 156.2
+    "median_offset_m": 156.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451045475
     ],
-    "median_offset_m": 177.9
+    "median_offset_m": 177.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451045475
     ],
-    "median_offset_m": 176.0
+    "median_offset_m": 176.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451045476
     ],
-    "median_offset_m": 140.8
+    "median_offset_m": 140.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451045477
     ],
-    "median_offset_m": 217.0
+    "median_offset_m": 217.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      451052365
     ],
-    "median_offset_m": 40.1
+    "median_offset_m": 40.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456888586
     ],
-    "median_offset_m": 13.9
+    "median_offset_m": 13.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456888587
     ],
-    "median_offset_m": 13.7
+    "median_offset_m": 13.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456890901
     ],
-    "median_offset_m": 13.5
+    "median_offset_m": 13.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456890903
     ],
-    "median_offset_m": 27.3
+    "median_offset_m": 27.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456915272
     ],
-    "median_offset_m": 17.1
+    "median_offset_m": 17.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      458693733
     ],
-    "median_offset_m": 84.3
+    "median_offset_m": 84.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      458693918
     ],
-    "median_offset_m": 124.4
+    "median_offset_m": 124.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      461609174
     ],
-    "median_offset_m": 69.2
+    "median_offset_m": 69.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      461609175
     ],
-    "median_offset_m": 203.7
+    "median_offset_m": 203.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      463555644
     ],
-    "median_offset_m": 13.9
+    "median_offset_m": 13.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      466563930
     ],
-    "median_offset_m": 21.9
+    "median_offset_m": 21.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      466563931
     ],
-    "median_offset_m": 32.0
+    "median_offset_m": 32.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      492919607
     ],
-    "median_offset_m": 49.8
+    "median_offset_m": 49.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      492919607
     ],
-    "median_offset_m": 8.8
+    "median_offset_m": 8.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      492919608
     ],
-    "median_offset_m": 18.6
+    "median_offset_m": 18.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      492919608
     ],
-    "median_offset_m": 35.3
+    "median_offset_m": 35.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      492919608
     ],
-    "median_offset_m": 19.8
+    "median_offset_m": 19.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      525659577
     ],
-    "median_offset_m": 8.6
+    "median_offset_m": 8.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      528894882
     ],
-    "median_offset_m": 16.2
+    "median_offset_m": 16.2,
+    "highway": "service"
    },
    {
     "name": "86 Avenue NW",
     "osm_way_ids": [
      539565847
     ],
-    "median_offset_m": 18.6
+    "median_offset_m": 18.6,
+    "highway": "residential"
    },
    {
     "name": "102 Street NW",
     "osm_way_ids": [
      539565856
     ],
-    "median_offset_m": 30.3
+    "median_offset_m": 30.3,
+    "highway": "living_street"
    },
    {
     "name": "102 Street NW",
     "osm_way_ids": [
      539565856
     ],
-    "median_offset_m": 17.6
+    "median_offset_m": 17.6,
+    "highway": "living_street"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      597877277
     ],
-    "median_offset_m": 15.0
+    "median_offset_m": 15.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      597877278
     ],
-    "median_offset_m": 30.7
+    "median_offset_m": 30.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      597877283
     ],
-    "median_offset_m": 33.0
+    "median_offset_m": 33.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      597877287
     ],
-    "median_offset_m": 14.7
+    "median_offset_m": 14.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      597877288
     ],
-    "median_offset_m": 11.5
+    "median_offset_m": 11.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      597877294
     ],
-    "median_offset_m": 27.7
+    "median_offset_m": 27.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      598168897
     ],
-    "median_offset_m": 12.9
+    "median_offset_m": 12.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      605895884
     ],
-    "median_offset_m": 11.2
+    "median_offset_m": 11.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      623561919
     ],
-    "median_offset_m": 31.1
+    "median_offset_m": 31.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      628424735
     ],
-    "median_offset_m": 29.6
+    "median_offset_m": 29.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      657072582
     ],
-    "median_offset_m": 16.6
+    "median_offset_m": 16.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      657119474
     ],
-    "median_offset_m": 30.9
+    "median_offset_m": 30.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      672143792
     ],
-    "median_offset_m": 122.2
+    "median_offset_m": 122.2,
+    "highway": "service"
    },
    {
     "name": "90 Avenue NW",
     "osm_way_ids": [
      697173042
     ],
-    "median_offset_m": 45.3
+    "median_offset_m": 45.3,
+    "highway": "residential"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      718446932
     ],
-    "median_offset_m": 28.1
+    "median_offset_m": 28.1,
+    "highway": "service"
    },
    {
     "name": "111 Street NW",
     "osm_way_ids": [
      823952949
     ],
-    "median_offset_m": 151.0
+    "median_offset_m": 151.0,
+    "highway": "tertiary"
    },
    {
     "name": "111 Street NW",
     "osm_way_ids": [
      823952949
     ],
-    "median_offset_m": 186.5
+    "median_offset_m": 186.5,
+    "highway": "tertiary"
    },
    {
     "name": "111 Street NW",
     "osm_way_ids": [
      823952949
     ],
-    "median_offset_m": 134.0
+    "median_offset_m": 134.0,
+    "highway": "tertiary"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      843598779
     ],
-    "median_offset_m": 68.1
+    "median_offset_m": 68.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      844073652
     ],
-    "median_offset_m": 19.4
+    "median_offset_m": 19.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      844073653
     ],
-    "median_offset_m": 114.7
+    "median_offset_m": 114.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      844073653
     ],
-    "median_offset_m": 66.5
+    "median_offset_m": 66.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      844073655
     ],
-    "median_offset_m": 95.0
+    "median_offset_m": 95.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      844882079
     ],
-    "median_offset_m": 34.1
+    "median_offset_m": 34.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      846459568
     ],
-    "median_offset_m": 32.2
+    "median_offset_m": 32.2,
+    "highway": "service"
    },
    {
     "name": "unnamed living_street",
     "osm_way_ids": [
      882083443
     ],
-    "median_offset_m": 20.3
+    "median_offset_m": 20.3,
+    "highway": "living_street"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123761
     ],
-    "median_offset_m": 37.1
+    "median_offset_m": 37.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123762
     ],
-    "median_offset_m": 27.5
+    "median_offset_m": 27.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123763
     ],
-    "median_offset_m": 17.2
+    "median_offset_m": 17.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123766
     ],
-    "median_offset_m": 52.3
+    "median_offset_m": 52.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123767
     ],
-    "median_offset_m": 52.2
+    "median_offset_m": 52.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123769
     ],
-    "median_offset_m": 52.2
+    "median_offset_m": 52.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123779
     ],
-    "median_offset_m": 15.0
+    "median_offset_m": 15.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123780
     ],
-    "median_offset_m": 24.3
+    "median_offset_m": 24.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123781
     ],
-    "median_offset_m": 34.2
+    "median_offset_m": 34.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      927123782
     ],
-    "median_offset_m": 42.4
+    "median_offset_m": 42.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      974110821
     ],
-    "median_offset_m": 12.6
+    "median_offset_m": 12.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      994105150
     ],
-    "median_offset_m": 27.1
+    "median_offset_m": 27.1,
+    "highway": "service"
    },
    {
     "name": "102 Street NW",
     "osm_way_ids": [
      1079317436
     ],
-    "median_offset_m": 25.4
+    "median_offset_m": 25.4,
+    "highway": "residential"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1103000680
     ],
-    "median_offset_m": 15.1
+    "median_offset_m": 15.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1113205682
     ],
-    "median_offset_m": 10.5
+    "median_offset_m": 10.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1131059554
     ],
-    "median_offset_m": 15.6
+    "median_offset_m": 15.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1131063957
     ],
-    "median_offset_m": 19.7
+    "median_offset_m": 19.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1197230296
     ],
-    "median_offset_m": 19.4
+    "median_offset_m": 19.4,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      1201067224
     ],
-    "median_offset_m": 84.2
+    "median_offset_m": 84.2,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1241874463
     ],
-    "median_offset_m": 19.1
+    "median_offset_m": 19.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1241874464
     ],
-    "median_offset_m": 8.8
+    "median_offset_m": 8.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1241874465
     ],
-    "median_offset_m": 16.3
+    "median_offset_m": 16.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1243057957
     ],
-    "median_offset_m": 23.4
+    "median_offset_m": 23.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1246263688
     ],
-    "median_offset_m": 9.8
+    "median_offset_m": 9.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1246273461
     ],
-    "median_offset_m": 17.2
+    "median_offset_m": 17.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1246856311
     ],
-    "median_offset_m": 24.3
+    "median_offset_m": 24.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1246856311
     ],
-    "median_offset_m": 39.0
+    "median_offset_m": 39.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1246856312
     ],
-    "median_offset_m": 12.4
+    "median_offset_m": 12.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1247246217
     ],
-    "median_offset_m": 42.5
+    "median_offset_m": 42.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1247246225
     ],
-    "median_offset_m": 55.3
+    "median_offset_m": 55.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1247246225
     ],
-    "median_offset_m": 21.4
+    "median_offset_m": 21.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1247548990
     ],
-    "median_offset_m": 20.3
+    "median_offset_m": 20.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977492
     ],
-    "median_offset_m": 14.3
+    "median_offset_m": 14.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977494
     ],
-    "median_offset_m": 55.3
+    "median_offset_m": 55.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977495
     ],
-    "median_offset_m": 17.9
+    "median_offset_m": 17.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977498
     ],
-    "median_offset_m": 30.8
+    "median_offset_m": 30.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977498
     ],
-    "median_offset_m": 51.5
+    "median_offset_m": 51.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977498
     ],
-    "median_offset_m": 51.9
+    "median_offset_m": 51.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977499
     ],
-    "median_offset_m": 42.7
+    "median_offset_m": 42.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977501
     ],
-    "median_offset_m": 51.7
+    "median_offset_m": 51.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977504
     ],
-    "median_offset_m": 10.3
+    "median_offset_m": 10.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977517
     ],
-    "median_offset_m": 37.8
+    "median_offset_m": 37.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977517
     ],
-    "median_offset_m": 68.3
+    "median_offset_m": 68.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1248977524
     ],
-    "median_offset_m": 17.6
+    "median_offset_m": 17.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1250072025
     ],
-    "median_offset_m": 16.2
+    "median_offset_m": 16.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1250072144
     ],
-    "median_offset_m": 57.6
+    "median_offset_m": 57.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1256470666
     ],
-    "median_offset_m": 19.0
+    "median_offset_m": 19.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1256470667
     ],
-    "median_offset_m": 39.5
+    "median_offset_m": 39.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1265055277
     ],
-    "median_offset_m": 19.9
+    "median_offset_m": 19.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1266349111
     ],
-    "median_offset_m": 25.9
+    "median_offset_m": 25.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1270077136
     ],
-    "median_offset_m": 14.3
+    "median_offset_m": 14.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1270077136
     ],
-    "median_offset_m": 48.0
+    "median_offset_m": 48.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1287988135
     ],
-    "median_offset_m": 23.7
+    "median_offset_m": 23.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296281533
     ],
-    "median_offset_m": 23.9
+    "median_offset_m": 23.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296281534
     ],
-    "median_offset_m": 23.9
+    "median_offset_m": 23.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296281534
     ],
-    "median_offset_m": 9.5
+    "median_offset_m": 9.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296281535
     ],
-    "median_offset_m": 11.2
+    "median_offset_m": 11.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296281544
     ],
-    "median_offset_m": 17.7
+    "median_offset_m": 17.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296663470
     ],
-    "median_offset_m": 25.6
+    "median_offset_m": 25.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296663470
     ],
-    "median_offset_m": 36.3
+    "median_offset_m": 36.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296663471
     ],
-    "median_offset_m": 94.9
+    "median_offset_m": 94.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296663472
     ],
-    "median_offset_m": 84.7
+    "median_offset_m": 84.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1296663473
     ],
-    "median_offset_m": 61.0
+    "median_offset_m": 61.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1299228283
     ],
-    "median_offset_m": 23.0
+    "median_offset_m": 23.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1306993928
     ],
-    "median_offset_m": 59.8
+    "median_offset_m": 59.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1306993928
     ],
-    "median_offset_m": 43.0
+    "median_offset_m": 43.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1306993929
     ],
-    "median_offset_m": 13.6
+    "median_offset_m": 13.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1306993930
     ],
-    "median_offset_m": 13.8
+    "median_offset_m": 13.8,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      1318672664
     ],
-    "median_offset_m": 99.8
+    "median_offset_m": 99.8,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1340268925
     ],
-    "median_offset_m": 21.1
+    "median_offset_m": 21.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1352265572
     ],
-    "median_offset_m": 34.0
+    "median_offset_m": 34.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1352434157
     ],
-    "median_offset_m": 215.3
+    "median_offset_m": 215.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1373510962
     ],
-    "median_offset_m": 16.6
+    "median_offset_m": 16.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1373510963
     ],
-    "median_offset_m": 62.5
+    "median_offset_m": 62.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1373510964
     ],
-    "median_offset_m": 15.6
+    "median_offset_m": 15.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1373510965
     ],
-    "median_offset_m": 16.3
+    "median_offset_m": 16.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1373510971
     ],
-    "median_offset_m": 133.2
+    "median_offset_m": 133.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1373510974
     ],
-    "median_offset_m": 106.1
+    "median_offset_m": 106.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285928
     ],
-    "median_offset_m": 18.9
+    "median_offset_m": 18.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285928
     ],
-    "median_offset_m": 24.5
+    "median_offset_m": 24.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285928
     ],
-    "median_offset_m": 26.4
+    "median_offset_m": 26.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285928
     ],
-    "median_offset_m": 17.4
+    "median_offset_m": 17.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285929
     ],
-    "median_offset_m": 15.7
+    "median_offset_m": 15.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285930
     ],
-    "median_offset_m": 19.2
+    "median_offset_m": 19.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1382285930
     ],
-    "median_offset_m": 24.8
+    "median_offset_m": 24.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1385293389
     ],
-    "median_offset_m": 29.7
+    "median_offset_m": 29.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1389979081
     ],
-    "median_offset_m": 14.9
+    "median_offset_m": 14.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1389979081
     ],
-    "median_offset_m": 35.0
+    "median_offset_m": 35.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1389979081
     ],
-    "median_offset_m": 51.0
+    "median_offset_m": 51.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1389979082
     ],
-    "median_offset_m": 36.3
+    "median_offset_m": 36.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1392883853
     ],
-    "median_offset_m": 60.4
+    "median_offset_m": 60.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1414838082
     ],
-    "median_offset_m": 34.3
+    "median_offset_m": 34.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1414838083
     ],
-    "median_offset_m": 33.9
+    "median_offset_m": 33.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1417645537
     ],
-    "median_offset_m": 14.6
+    "median_offset_m": 14.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1444500358
     ],
-    "median_offset_m": 30.2
+    "median_offset_m": 30.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1454697795
     ],
-    "median_offset_m": 15.0
+    "median_offset_m": 15.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1454697796
     ],
-    "median_offset_m": 14.1
+    "median_offset_m": 14.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1457403350
     ],
-    "median_offset_m": 11.7
+    "median_offset_m": 11.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1457403350
     ],
-    "median_offset_m": 24.9
+    "median_offset_m": 24.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1457403351
     ],
-    "median_offset_m": 65.1
+    "median_offset_m": 65.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1458193066
     ],
-    "median_offset_m": 19.8
+    "median_offset_m": 19.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460393894
     ],
-    "median_offset_m": 10.4
+    "median_offset_m": 10.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460668081
     ],
-    "median_offset_m": 12.2
+    "median_offset_m": 12.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460668081
     ],
-    "median_offset_m": 45.3
+    "median_offset_m": 45.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460668081
     ],
-    "median_offset_m": 25.7
+    "median_offset_m": 25.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460668082
     ],
-    "median_offset_m": 34.4
+    "median_offset_m": 34.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460668082
     ],
-    "median_offset_m": 13.9
+    "median_offset_m": 13.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1460668083
     ],
-    "median_offset_m": 32.9
+    "median_offset_m": 32.9,
+    "highway": "service"
    },
    {
     "name": "unnamed living_street",
     "osm_way_ids": [
      1464071548
     ],
-    "median_offset_m": 33.5
+    "median_offset_m": 33.5,
+    "highway": "living_street"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464114443
     ],
-    "median_offset_m": 13.5
+    "median_offset_m": 13.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464114444
     ],
-    "median_offset_m": 9.7
+    "median_offset_m": 9.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464114445
     ],
-    "median_offset_m": 39.5
+    "median_offset_m": 39.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464114446
     ],
-    "median_offset_m": 34.8
+    "median_offset_m": 34.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464596477
     ],
-    "median_offset_m": 11.1
+    "median_offset_m": 11.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464596477
     ],
-    "median_offset_m": 22.3
+    "median_offset_m": 22.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1464596478
     ],
-    "median_offset_m": 22.3
+    "median_offset_m": 22.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1465326861
     ],
-    "median_offset_m": 19.4
+    "median_offset_m": 19.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1466945831
     ],
-    "median_offset_m": 30.7
+    "median_offset_m": 30.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1467516880
     ],
-    "median_offset_m": 14.4
+    "median_offset_m": 14.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1467516880
     ],
-    "median_offset_m": 18.7
+    "median_offset_m": 18.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1467516881
     ],
-    "median_offset_m": 41.9
+    "median_offset_m": 41.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1468141364
     ],
-    "median_offset_m": 12.6
+    "median_offset_m": 12.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1472156235
     ],
-    "median_offset_m": 30.0
+    "median_offset_m": 30.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1472186363
     ],
-    "median_offset_m": 32.5
+    "median_offset_m": 32.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1473513980
     ],
-    "median_offset_m": 17.5
+    "median_offset_m": 17.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1474373180
     ],
-    "median_offset_m": 13.5
+    "median_offset_m": 13.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1474373181
     ],
-    "median_offset_m": 12.5
+    "median_offset_m": 12.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1476714947
     ],
-    "median_offset_m": 14.0
+    "median_offset_m": 14.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1476714947
     ],
-    "median_offset_m": 12.3
+    "median_offset_m": 12.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1476714948
     ],
-    "median_offset_m": 12.2
+    "median_offset_m": 12.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1476724829
     ],
-    "median_offset_m": 51.8
+    "median_offset_m": 51.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1476724830
     ],
-    "median_offset_m": 33.5
+    "median_offset_m": 33.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1476724831
     ],
-    "median_offset_m": 11.7
+    "median_offset_m": 11.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1481017489
     ],
-    "median_offset_m": 27.3
+    "median_offset_m": 27.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1481017489
     ],
-    "median_offset_m": 27.3
+    "median_offset_m": 27.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1481017490
     ],
-    "median_offset_m": 16.8
+    "median_offset_m": 16.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1481017490
     ],
-    "median_offset_m": 17.0
+    "median_offset_m": 17.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1481017491
     ],
-    "median_offset_m": 27.4
+    "median_offset_m": 27.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1481134932
     ],
-    "median_offset_m": 30.8
+    "median_offset_m": 30.8,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1483661293
     ],
-    "median_offset_m": 22.0
+    "median_offset_m": 22.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1483661293
     ],
-    "median_offset_m": 38.1
+    "median_offset_m": 38.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1497840174
     ],
-    "median_offset_m": 12.6
+    "median_offset_m": 12.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1497840174
     ],
-    "median_offset_m": 36.1
+    "median_offset_m": 36.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1504993070
     ],
-    "median_offset_m": 43.2
+    "median_offset_m": 43.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1504993071
     ],
-    "median_offset_m": 43.3
+    "median_offset_m": 43.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1506968804
     ],
-    "median_offset_m": 31.4
+    "median_offset_m": 31.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1515829374
     ],
-    "median_offset_m": 43.2
+    "median_offset_m": 43.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2059,7 +2375,8 @@
      27259243,
      525710293
     ],
-    "median_offset_m": 26.7
+    "median_offset_m": 26.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2067,7 +2384,8 @@
      51066619,
      1310964918
     ],
-    "median_offset_m": 130.0
+    "median_offset_m": 130.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2075,7 +2393,8 @@
      51066628,
      843598779
     ],
-    "median_offset_m": 19.0
+    "median_offset_m": 19.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2083,7 +2402,8 @@
      88800862,
      1248977494
     ],
-    "median_offset_m": 43.0
+    "median_offset_m": 43.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2091,7 +2411,8 @@
      219624715,
      219624723
     ],
-    "median_offset_m": 249.3
+    "median_offset_m": 249.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2099,7 +2420,8 @@
      226584713,
      226584730
     ],
-    "median_offset_m": 49.4
+    "median_offset_m": 49.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2108,7 +2430,8 @@
      317630088,
      1250748609
     ],
-    "median_offset_m": 35.2
+    "median_offset_m": 35.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2116,7 +2439,8 @@
      328042810,
      372293232
     ],
-    "median_offset_m": 88.2
+    "median_offset_m": 88.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2124,7 +2448,8 @@
      328042819,
      928805042
     ],
-    "median_offset_m": 148.6
+    "median_offset_m": 148.6,
+    "highway": "service"
    },
    {
     "name": "111 Street NW",
@@ -2132,7 +2457,8 @@
      337739641,
      823952949
     ],
-    "median_offset_m": 54.6
+    "median_offset_m": 54.6,
+    "highway": "tertiary"
    },
    {
     "name": "unnamed service",
@@ -2140,7 +2466,8 @@
      372293221,
      372293222
     ],
-    "median_offset_m": 70.1
+    "median_offset_m": 70.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2148,7 +2475,8 @@
      372293232,
      372293233
     ],
-    "median_offset_m": 63.3
+    "median_offset_m": 63.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2157,14 +2485,16 @@
      372293225,
      387438257
     ],
-    "median_offset_m": 105.2
+    "median_offset_m": 105.2,
+    "highway": "service"
    },
    {
     "name": "unnamed unclassified",
     "osm_way_ids": [
      432827029
     ],
-    "median_offset_m": 111.2
+    "median_offset_m": 111.2,
+    "highway": "unclassified"
    },
    {
     "name": "unnamed service",
@@ -2172,7 +2502,8 @@
      432828825,
      927513051
     ],
-    "median_offset_m": 105.7
+    "median_offset_m": 105.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2180,7 +2511,8 @@
      456890897,
      456890901
     ],
-    "median_offset_m": 40.3
+    "median_offset_m": 40.3,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2188,7 +2520,8 @@
      458693916,
      458693919
     ],
-    "median_offset_m": 138.2
+    "median_offset_m": 138.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2197,14 +2530,16 @@
      657072581,
      657072582
     ],
-    "median_offset_m": 31.1
+    "median_offset_m": 31.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      1241874463
     ],
-    "median_offset_m": 30.1
+    "median_offset_m": 30.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2213,7 +2548,8 @@
      1248977496,
      1248977497
     ],
-    "median_offset_m": 11.2
+    "median_offset_m": 11.2,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2222,7 +2558,8 @@
      1296281538,
      1296281543
     ],
-    "median_offset_m": 23.9
+    "median_offset_m": 23.9,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2231,7 +2568,8 @@
      1296281539,
      1296281540
     ],
-    "median_offset_m": 24.0
+    "median_offset_m": 24.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2240,7 +2578,8 @@
      1296281541,
      1296281542
     ],
-    "median_offset_m": 24.0
+    "median_offset_m": 24.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2248,7 +2587,8 @@
      1343030902,
      1343030903
     ],
-    "median_offset_m": 46.5
+    "median_offset_m": 46.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2257,7 +2597,8 @@
      1352434158,
      1352434174
     ],
-    "median_offset_m": 156.1
+    "median_offset_m": 156.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2265,7 +2606,8 @@
      1373510971,
      1373510977
     ],
-    "median_offset_m": 97.7
+    "median_offset_m": 97.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2274,7 +2616,8 @@
      1382285932,
      1382285933
     ],
-    "median_offset_m": 26.4
+    "median_offset_m": 26.4,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2283,7 +2626,8 @@
      1382285934,
      1382285935
     ],
-    "median_offset_m": 24.6
+    "median_offset_m": 24.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2292,7 +2636,8 @@
      1382285936,
      1382285937
     ],
-    "median_offset_m": 19.1
+    "median_offset_m": 19.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2300,7 +2645,8 @@
      1454697794,
      1454697796
     ],
-    "median_offset_m": 31.0
+    "median_offset_m": 31.0,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2308,7 +2654,8 @@
      1464114445,
      1464114449
     ],
-    "median_offset_m": 34.6
+    "median_offset_m": 34.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2316,7 +2663,8 @@
      1464114447,
      1464114450
     ],
-    "median_offset_m": 18.7
+    "median_offset_m": 18.7,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2324,7 +2672,8 @@
      1464114448,
      1464114449
     ],
-    "median_offset_m": 18.6
+    "median_offset_m": 18.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2332,7 +2681,8 @@
      1476742998,
      1498121902
     ],
-    "median_offset_m": 21.1
+    "median_offset_m": 21.1,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2341,7 +2691,8 @@
      1491717179,
      1491717180
     ],
-    "median_offset_m": 10.6
+    "median_offset_m": 10.6,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2349,7 +2700,8 @@
      1513401301,
      1513401302
     ],
-    "median_offset_m": 29.5
+    "median_offset_m": 29.5,
+    "highway": "service"
    },
    {
     "name": "unnamed service",
@@ -2360,7 +2712,8 @@
      432828830,
      432828834
     ],
-    "median_offset_m": 73.8
+    "median_offset_m": 73.8,
+    "highway": "service"
    }
   ],
   "dropped_not_strongly_connected": [
@@ -2368,161 +2721,213 @@
     "name": "110 Street NW",
     "osm_way_ids": [
      23226331
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "110 Street NW",
     "osm_way_ids": [
      23226331
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "97 Avenue NW",
     "osm_way_ids": [
      25455281
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "James MacDonald Bridge",
     "osm_way_ids": [
      25455305
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "James MacDonald Bridge",
     "osm_way_ids": [
      25455308
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "112 Street NW",
     "osm_way_ids": [
      27152846
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "90 Avenue NW",
     "osm_way_ids": [
      31680634
-    ]
+    ],
+    "highway": "residential",
+    "oneway": false
    },
    {
     "name": "82 Avenue NW",
     "osm_way_ids": [
      31685167
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "112 Street NW",
     "osm_way_ids": [
      69306955
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "80 Avenue NW",
     "osm_way_ids": [
      135070012
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "88 Avenue NW",
     "osm_way_ids": [
      183696035
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "Saskatchewan Drive NW",
     "osm_way_ids": [
      226589641
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "Saskatchewan Drive NW",
     "osm_way_ids": [
      226589641
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "111 Street NW",
     "osm_way_ids": [
      226589642
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "111 Street NW",
     "osm_way_ids": [
      336151606
-    ]
+    ],
+    "highway": "tertiary",
+    "oneway": true
    },
    {
     "name": "Saskatchewan Drive NW",
     "osm_way_ids": [
      337739639
-    ]
+    ],
+    "highway": "tertiary",
+    "oneway": false
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456888584
-    ]
+    ],
+    "highway": "service",
+    "oneway": true
    },
    {
     "name": "unnamed service",
     "osm_way_ids": [
      456888585
-    ]
+    ],
+    "highway": "service",
+    "oneway": true
    },
    {
     "name": "Gateway Boulevard NW",
     "osm_way_ids": [
      539102485
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "104 Street NW",
     "osm_way_ids": [
      727426946
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "Whyte Avenue NW",
     "osm_way_ids": [
      1098326832
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "Saskatchewan Drive NW",
     "osm_way_ids": [
      1239761092
-    ]
+    ],
+    "highway": "tertiary",
+    "oneway": false
    },
    {
     "name": "82 Avenue NW",
     "osm_way_ids": [
      8515770,
      263145087
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "82 Avenue NW",
     "osm_way_ids": [
      31676218,
      31685167
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "89 Avenue NW",
     "osm_way_ids": [
      183696034,
      697173045
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "97 Avenue NW",
     "osm_way_ids": [
      432373966,
      639516720
-    ]
+    ],
+    "highway": "secondary",
+    "oneway": true
    },
    {
     "name": "110 Street NW",
@@ -2530,16 +2935,21 @@
      23226331,
      433406788,
      433406789
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    },
    {
     "name": "88 Avenue NW",
     "osm_way_ids": [
      463555606,
      697199716
-    ]
+    ],
+    "highway": "residential",
+    "oneway": true
    }
-  ]
+  ],
+  "excluded_layer": "edmonton_river_valley_excluded.geojson"
  },
  "features": [
   {

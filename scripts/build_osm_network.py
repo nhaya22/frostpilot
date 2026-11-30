@@ -246,7 +246,8 @@ def drop_not_in_city_network(pieces, coord):
         limit = SERVICE_MATCH_M if p["tags"].get("highway") == "service" else NOT_PUBLIC_M
         if ds[len(ds) // 2] > limit:
             dropped.append({"name": p["tags"].get("name") or f"unnamed {p['tags']['highway']}", "osm_way_ids": p["way_ids"],
-                            "median_offset_m": round(ds[len(ds) // 2], 1)})
+                            "median_offset_m": round(ds[len(ds) // 2], 1), "highway": p["tags"].get("highway"),
+                            "coords": [[round(coord[n][0], 7), round(coord[n][1], 7)] for n in p["nodes"]]})
         else:
             keep.append(p)
     return keep, dropped
@@ -293,6 +294,29 @@ def merge_chains(pieces: list[dict]) -> list[dict]:
             changed = True
             break
     return pieces
+
+
+EXCLUDED_OUT = ROOT / "data" / "networks" / "edmonton_river_valley_excluded.geojson"
+
+
+def write_excluded_layer(not_public: list[dict], not_scc: list[dict]) -> None:
+    """Map layer of OSM road pieces that are NOT in the operational network, with the reason, so the dashboard can
+    draw them (greyed out) instead of leaving unexplained gaps. Never loaded into routing. Unnamed service ways
+    (driveways, parking access) are omitted from the drawing to avoid clutter."""
+    feats = []
+    for reason, rows in (("not_public_per_city", not_public), ("no_round_trip", not_scc)):
+        for x in rows:
+            if x.get("highway") == "service" and x["name"].startswith("unnamed"):
+                continue
+            feats.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": x["coords"]},
+                          "properties": {"name": x["name"], "reason": reason, "highway": x.get("highway"),
+                                         "oneway": x.get("oneway"), "osm_way_ids": x["osm_way_ids"]}})
+    EXCLUDED_OUT.write_text(json.dumps({"type": "FeatureCollection", "name": "excluded_road_pieces",
+                                        "reasons": {"not_public_per_city": "OSM road the City of Edmonton does not list as a "
+                                                    "public road (private drive, campus road, courtyard)",
+                                                    "no_round_trip": "drivable only one way out of the study area (or "
+                                                    "only via non-public roads): a rover could not return to the depot"},
+                                        "features": feats}, indent=1))
 
 
 def oneway_dir(tags: dict) -> int:
@@ -367,8 +391,11 @@ def main() -> None:
     kept = [p for p in pieces if p["nodes"][0] in scc and p["nodes"][-1] in scc]
     dropped = len(pieces) - len(kept)
     kept = merge_chains(kept)   # heal splits left by removed ways
-    not_scc = [{"name": p["tags"].get("name") or f"unnamed {p['tags']['highway']}", "osm_way_ids": p["way_ids"]}
+    not_scc = [{"name": p["tags"].get("name") or f"unnamed {p['tags']['highway']}", "osm_way_ids": p["way_ids"],
+                "highway": p["tags"].get("highway"), "oneway": bool(p["dir"]),
+                "coords": [[round(coord[n][0], 7), round(coord[n][1], 7)] for n in p["nodes"]]}
                for p in pieces if not (p["nodes"][0] in scc and p["nodes"][-1] in scc)]
+    write_excluded_layer(not_public, not_scc)
 
     # ---- 4. output
     def sort_key(p):
@@ -403,8 +430,14 @@ def main() -> None:
                                          "grade_pct = least-squares slope over max(60 m, segment length) of the same "
                                          "street centred on the segment; omitted for bridges and next to abutments",
                      "elevation_attribution": DEM_ATTRIBUTION,
-                     "excluded_not_in_city_network": not_public,
-                     "dropped_not_strongly_connected": not_scc},
+                     "bbox_s_w_n_e": BBOX, "highway_classes": CLASSES, "synthetic": False,
+                     "processing": "split at shared OSM nodes; merged attribute-identical chains; pieces at least half "
+                                   "inside the bbox; dropped pieces absent from the City of Edmonton public road "
+                                   f"centrelines (median offset > {NOT_PUBLIC_M:.0f} m, {SERVICE_MATCH_M:.0f} m for "
+                                   "service ways); largest strongly connected component (one-way aware); re-merged",
+                     "excluded_not_in_city_network": [{k: v for k, v in x.items() if k != "coords"} for x in not_public],
+                     "dropped_not_strongly_connected": [{k: v for k, v in x.items() if k != "coords"} for x in not_scc],
+                     "excluded_layer": EXCLUDED_OUT.name},
         "features": feats}, indent=1))
     br = [f["properties"]["name"] for f in feats if f["properties"]["is_bridge"]]
     print(f"excluded as not in the City public road network: {len(not_public)} pieces "

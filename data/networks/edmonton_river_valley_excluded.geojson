@@ -1,0 +1,2601 @@
+{
+ "type": "FeatureCollection",
+ "name": "excluded_road_pieces",
+ "reasons": {
+  "not_public_per_city": "OSM road the City of Edmonton does not list as a public road (private drive, campus road, courtyard)",
+  "no_round_trip": "drivable only one way out of the study area (or only via non-public roads): a rover could not return to the depot"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5208493,
+      53.5238439
+     ],
+     [
+      -113.520723,
+      53.523855
+     ],
+     [
+      -113.5207022,
+      53.5238548
+     ],
+     [
+      -113.5193469,
+      53.5238537
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     31678917
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5193469,
+      53.5238537
+     ],
+     [
+      -113.5192207,
+      53.5238532
+     ],
+     [
+      -113.5190415,
+      53.523853
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     31678917
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.502954,
+      53.5315689
+     ],
+     [
+      -113.5029349,
+      53.5324126
+     ],
+     [
+      -113.5029308,
+      53.5324839
+     ]
+    ]
+   },
+   "properties": {
+    "name": "106 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     31688313
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5208613,
+      53.5214298
+     ],
+     [
+      -113.5209974,
+      53.5214314
+     ],
+     [
+      -113.5212228,
+      53.5214347
+     ],
+     [
+      -113.5212671,
+      53.5214407
+     ],
+     [
+      -113.521314,
+      53.5214514
+     ],
+     [
+      -113.5213851,
+      53.5214702
+     ],
+     [
+      -113.5214465,
+      53.5214781
+     ],
+     [
+      -113.5221851,
+      53.5214853
+     ],
+     [
+      -113.5222244,
+      53.5214819
+     ],
+     [
+      -113.5222742,
+      53.5214738
+     ],
+     [
+      -113.522394,
+      53.5214379
+     ],
+     [
+      -113.5224366,
+      53.5214209
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     51281374
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5224366,
+      53.5214209
+     ],
+     [
+      -113.522682,
+      53.5213318
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     51281374
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5208904,
+      53.5200684
+     ],
+     [
+      -113.5210523,
+      53.5200667
+     ],
+     [
+      -113.5212763,
+      53.5200579
+     ],
+     [
+      -113.5214275,
+      53.520042
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5214275,
+      53.520042
+     ],
+     [
+      -113.5215685,
+      53.5200152
+     ],
+     [
+      -113.5217188,
+      53.5199685
+     ],
+     [
+      -113.5218756,
+      53.5198996
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5218756,
+      53.5198996
+     ],
+     [
+      -113.5222397,
+      53.5196486
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5222397,
+      53.5196486
+     ],
+     [
+      -113.5223986,
+      53.5195352
+     ],
+     [
+      -113.522565,
+      53.5194583
+     ],
+     [
+      -113.5226318,
+      53.5194369
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5226318,
+      53.5194369
+     ],
+     [
+      -113.522705,
+      53.5194132
+     ],
+     [
+      -113.5228385,
+      53.5193837
+     ],
+     [
+      -113.5229834,
+      53.5193702
+     ],
+     [
+      -113.5239067,
+      53.5193663
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5239067,
+      53.5193663
+     ],
+     [
+      -113.5240576,
+      53.5193656
+     ],
+     [
+      -113.5241053,
+      53.5193657
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5241053,
+      53.5193657
+     ],
+     [
+      -113.5242292,
+      53.5193649
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5242292,
+      53.5193649
+     ],
+     [
+      -113.5248323,
+      53.5193623
+     ]
+    ]
+   },
+   "properties": {
+    "name": "83 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     183696028
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5178136,
+      53.5247916
+     ],
+     [
+      -113.5176975,
+      53.5247918
+     ],
+     [
+      -113.5167939,
+      53.5247933
+     ],
+     [
+      -113.5151384,
+      53.5247938
+     ],
+     [
+      -113.5150557,
+      53.5247945
+     ],
+     [
+      -113.5149835,
+      53.5247949
+     ]
+    ]
+   },
+   "properties": {
+    "name": "89 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "residential",
+    "oneway": null,
+    "osm_way_ids": [
+     183696034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.511989,
+      53.5233367
+     ],
+     [
+      -113.5118504,
+      53.5233374
+     ],
+     [
+      -113.5116293,
+      53.5233378
+     ],
+     [
+      -113.511209,
+      53.5233346
+     ],
+     [
+      -113.5111799,
+      53.5233272
+     ],
+     [
+      -113.5107274,
+      53.5231959
+     ],
+     [
+      -113.5105004,
+      53.523135
+     ],
+     [
+      -113.5104028,
+      53.5231202
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed living_street",
+    "reason": "not_public_per_city",
+    "highway": "living_street",
+    "oneway": null,
+    "osm_way_ids": [
+     183700141
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5208523,
+      53.521026
+     ],
+     [
+      -113.5210225,
+      53.521022
+     ],
+     [
+      -113.5211912,
+      53.5210177
+     ],
+     [
+      -113.5213692,
+      53.521003
+     ],
+     [
+      -113.521422,
+      53.520984
+     ],
+     [
+      -113.5214507,
+      53.5209471
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     328069658
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5214507,
+      53.5209471
+     ],
+     [
+      -113.5210193,
+      53.5209444
+     ],
+     [
+      -113.5208542,
+      53.5209442
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     328069659
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5214507,
+      53.5209471
+     ],
+     [
+      -113.5214593,
+      53.5209126
+     ],
+     [
+      -113.521477,
+      53.5208469
+     ],
+     [
+      -113.5215008,
+      53.5208183
+     ],
+     [
+      -113.5215222,
+      53.5207925
+     ],
+     [
+      -113.5216897,
+      53.5206907
+     ],
+     [
+      -113.5218442,
+      53.5205968
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     328069660
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5218442,
+      53.5205968
+     ],
+     [
+      -113.5215505,
+      53.5204359
+     ],
+     [
+      -113.5215136,
+      53.5204148
+     ],
+     [
+      -113.5215014,
+      53.520401
+     ],
+     [
+      -113.5214909,
+      53.5203861
+     ],
+     [
+      -113.5214834,
+      53.5203614
+     ],
+     [
+      -113.5214473,
+      53.5201589
+     ],
+     [
+      -113.5214412,
+      53.5201233
+     ],
+     [
+      -113.5214275,
+      53.520042
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     328069660
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5178024,
+      53.5264583
+     ],
+     [
+      -113.5178141,
+      53.5258281
+     ],
+     [
+      -113.5178146,
+      53.5257454
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     336151606
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5230686,
+      53.5186102
+     ],
+     [
+      -113.5230697,
+      53.5185343
+     ],
+     [
+      -113.523077,
+      53.518216
+     ],
+     [
+      -113.523079,
+      53.5180165
+     ],
+     [
+      -113.5230672,
+      53.517706
+     ],
+     [
+      -113.5230695,
+      53.5175965
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     380680088
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5230686,
+      53.5186102
+     ],
+     [
+      -113.5229999,
+      53.5186356
+     ],
+     [
+      -113.5228793,
+      53.5186583
+     ],
+     [
+      -113.5209212,
+      53.5186589
+     ],
+     [
+      -113.5207643,
+      53.518659
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     380680090
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.522682,
+      53.5213318
+     ],
+     [
+      -113.5227344,
+      53.521313
+     ],
+     [
+      -113.5227734,
+      53.5212851
+     ],
+     [
+      -113.5227947,
+      53.521251
+     ],
+     [
+      -113.5227958,
+      53.5212147
+     ],
+     [
+      -113.5227766,
+      53.5211802
+     ],
+     [
+      -113.5227392,
+      53.5211514
+     ],
+     [
+      -113.522688,
+      53.5211316
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     432827029
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5028782,
+      53.5217884
+     ],
+     [
+      -113.5033956,
+      53.5217899
+     ],
+     [
+      -113.5034184,
+      53.5217899
+     ],
+     [
+      -113.5034817,
+      53.5217901
+     ]
+    ]
+   },
+   "properties": {
+    "name": "86 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "residential",
+    "oneway": null,
+    "osm_way_ids": [
+     539565847
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4945032,
+      53.5217615
+     ],
+     [
+      -113.4943854,
+      53.5211128
+     ]
+    ]
+   },
+   "properties": {
+    "name": "102 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "living_street",
+    "oneway": null,
+    "osm_way_ids": [
+     539565856
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4943854,
+      53.5211128
+     ],
+     [
+      -113.4943673,
+      53.5210199
+     ],
+     [
+      -113.4943547,
+      53.52095
+     ]
+    ]
+   },
+   "properties": {
+    "name": "102 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "living_street",
+    "oneway": null,
+    "osm_way_ids": [
+     539565856
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5149956,
+      53.5257517
+     ],
+     [
+      -113.5152114,
+      53.5257508
+     ],
+     [
+      -113.517693,
+      53.5257579
+     ],
+     [
+      -113.5178146,
+      53.5257454
+     ]
+    ]
+   },
+   "properties": {
+    "name": "90 Avenue NW",
+    "reason": "not_public_per_city",
+    "highway": "residential",
+    "oneway": null,
+    "osm_way_ids": [
+     697173042
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5178278,
+      53.5237771
+     ],
+     [
+      -113.5178276,
+      53.5238453
+     ],
+     [
+      -113.517814,
+      53.5247281
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     823952949
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.517814,
+      53.5247281
+     ],
+     [
+      -113.5178136,
+      53.5247916
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     823952949
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5178136,
+      53.5247916
+     ],
+     [
+      -113.5178116,
+      53.524877
+     ],
+     [
+      -113.5178166,
+      53.5252508
+     ],
+     [
+      -113.5178168,
+      53.5252868
+     ],
+     [
+      -113.5178151,
+      53.5256941
+     ],
+     [
+      -113.5178146,
+      53.5257454
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     823952949
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5104028,
+      53.5231202
+     ],
+     [
+      -113.5103993,
+      53.5231617
+     ],
+     [
+      -113.5103471,
+      53.5232685
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed living_street",
+    "reason": "not_public_per_city",
+    "highway": "living_street",
+    "oneway": null,
+    "osm_way_ids": [
+     882083443
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4941764,
+      53.5200029
+     ],
+     [
+      -113.4942314,
+      53.5200342
+     ],
+     [
+      -113.494259,
+      53.5200687
+     ],
+     [
+      -113.4942619,
+      53.5200839
+     ],
+     [
+      -113.4942703,
+      53.520128
+     ],
+     [
+      -113.4943788,
+      53.5209096
+     ],
+     [
+      -113.4943547,
+      53.52095
+     ]
+    ]
+   },
+   "properties": {
+    "name": "102 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "residential",
+    "oneway": null,
+    "osm_way_ids": [
+     1079317436
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.522688,
+      53.5211316
+     ],
+     [
+      -113.5224014,
+      53.5210242
+     ],
+     [
+      -113.5222624,
+      53.5209762
+     ],
+     [
+      -113.522209,
+      53.52096
+     ],
+     [
+      -113.5221535,
+      53.5209529
+     ],
+     [
+      -113.5221006,
+      53.5209505
+     ],
+     [
+      -113.5214507,
+      53.5209471
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     1201067224
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5250617,
+      53.5186102
+     ],
+     [
+      -113.5247226,
+      53.5186102
+     ],
+     [
+      -113.5243869,
+      53.5186102
+     ],
+     [
+      -113.5230686,
+      53.5186102
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     1318672664
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5103471,
+      53.5232685
+     ],
+     [
+      -113.5096935,
+      53.5231249
+     ],
+     [
+      -113.5096514,
+      53.5231157
+     ],
+     [
+      -113.5096083,
+      53.5230807
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed living_street",
+    "reason": "not_public_per_city",
+    "highway": "living_street",
+    "oneway": null,
+    "osm_way_ids": [
+     1464071548
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5178209,
+      53.5228996
+     ],
+     [
+      -113.5178252,
+      53.5229749
+     ],
+     [
+      -113.5178266,
+      53.5231527
+     ],
+     [
+      -113.5178291,
+      53.5233679
+     ],
+     [
+      -113.5178278,
+      53.5237771
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "not_public_per_city",
+    "highway": "tertiary",
+    "oneway": null,
+    "osm_way_ids": [
+     337739641,
+     823952949
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.522688,
+      53.5211316
+     ],
+     [
+      -113.5226305,
+      53.5211231
+     ],
+     [
+      -113.5225715,
+      53.521126
+     ],
+     [
+      -113.5225172,
+      53.52114
+     ],
+     [
+      -113.5224733,
+      53.5211636
+     ],
+     [
+      -113.5224445,
+      53.5211944
+     ],
+     [
+      -113.5224338,
+      53.521229
+     ],
+     [
+      -113.5224424,
+      53.5212639
+     ],
+     [
+      -113.5224694,
+      53.5212952
+     ],
+     [
+      -113.5225118,
+      53.5213198
+     ],
+     [
+      -113.5225653,
+      53.5213349
+     ],
+     [
+      -113.5226241,
+      53.5213391
+     ],
+     [
+      -113.522682,
+      53.5213318
+     ]
+    ]
+   },
+   "properties": {
+    "name": "unnamed unclassified",
+    "reason": "not_public_per_city",
+    "highway": "unclassified",
+    "oneway": null,
+    "osm_way_ids": [
+     432827029
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5149834,
+      53.5238453
+     ],
+     [
+      -113.5149844,
+      53.5238698
+     ],
+     [
+      -113.5149865,
+      53.5239213
+     ],
+     [
+      -113.5149843,
+      53.5243332
+     ],
+     [
+      -113.514986,
+      53.5247384
+     ],
+     [
+      -113.5149835,
+      53.5247949
+     ]
+    ]
+   },
+   "properties": {
+    "name": "110 Street NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     23226331
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5149835,
+      53.5247949
+     ],
+     [
+      -113.5149838,
+      53.5248711
+     ],
+     [
+      -113.5149885,
+      53.5252822
+     ],
+     [
+      -113.5149807,
+      53.5256819
+     ],
+     [
+      -113.5149843,
+      53.5257268
+     ],
+     [
+      -113.5149956,
+      53.5257517
+     ]
+    ]
+   },
+   "properties": {
+    "name": "110 Street NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     23226331
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4912613,
+      53.5352321
+     ],
+     [
+      -113.4918903,
+      53.5350758
+     ],
+     [
+      -113.4923691,
+      53.534924
+     ],
+     [
+      -113.4927522,
+      53.5347811
+     ],
+     [
+      -113.4933642,
+      53.5345434
+     ],
+     [
+      -113.4936894,
+      53.5344181
+     ]
+    ]
+   },
+   "properties": {
+    "name": "97 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     25455281
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4857211,
+      53.5361574
+     ],
+     [
+      -113.4862447,
+      53.5360893
+     ],
+     [
+      -113.4865983,
+      53.5360433
+     ],
+     [
+      -113.4870327,
+      53.5359907
+     ],
+     [
+      -113.48743,
+      53.5359386
+     ],
+     [
+      -113.4878222,
+      53.5358875
+     ],
+     [
+      -113.4882405,
+      53.5358262
+     ],
+     [
+      -113.4886371,
+      53.5357649
+     ],
+     [
+      -113.4890294,
+      53.5357011
+     ],
+     [
+      -113.4893545,
+      53.5356443
+     ],
+     [
+      -113.4898228,
+      53.5355533
+     ],
+     [
+      -113.4902859,
+      53.5354608
+     ],
+     [
+      -113.4906542,
+      53.5353771
+     ],
+     [
+      -113.4912613,
+      53.5352321
+     ]
+    ]
+   },
+   "properties": {
+    "name": "James MacDonald Bridge",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     25455305
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4911976,
+      53.5351121
+     ],
+     [
+      -113.4905883,
+      53.5352677
+     ],
+     [
+      -113.4902401,
+      53.5353469
+     ],
+     [
+      -113.4897733,
+      53.5354428
+     ],
+     [
+      -113.4893132,
+      53.5355352
+     ],
+     [
+      -113.4889965,
+      53.5355909
+     ],
+     [
+      -113.4886004,
+      53.5356562
+     ],
+     [
+      -113.4882297,
+      53.5357147
+     ],
+     [
+      -113.4877863,
+      53.5357748
+     ],
+     [
+      -113.487394,
+      53.5358212
+     ],
+     [
+      -113.4869981,
+      53.5358625
+     ],
+     [
+      -113.4866042,
+      53.535906
+     ],
+     [
+      -113.4863411,
+      53.5359292
+     ],
+     [
+      -113.4860696,
+      53.5359556
+     ],
+     [
+      -113.4857348,
+      53.5359796
+     ]
+    ]
+   },
+   "properties": {
+    "name": "James MacDonald Bridge",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     25455308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5207679,
+      53.5161712
+     ],
+     [
+      -113.5207688,
+      53.5162453
+     ],
+     [
+      -113.5207738,
+      53.5166545
+     ],
+     [
+      -113.5207763,
+      53.5171171
+     ]
+    ]
+   },
+   "properties": {
+    "name": "112 Street NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     27152846
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5141181,
+      53.5257486
+     ],
+     [
+      -113.5146922,
+      53.5257449
+     ],
+     [
+      -113.5149333,
+      53.5257507
+     ],
+     [
+      -113.5149956,
+      53.5257517
+     ]
+    ]
+   },
+   "properties": {
+    "name": "90 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": false,
+    "osm_way_ids": [
+     31680634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5207638,
+      53.5181401
+     ],
+     [
+      -113.5208552,
+      53.5181154
+     ],
+     [
+      -113.520927,
+      53.5180865
+     ],
+     [
+      -113.5209746,
+      53.5180636
+     ],
+     [
+      -113.5210988,
+      53.5179871
+     ],
+     [
+      -113.5212129,
+      53.5178791
+     ],
+     [
+      -113.5212819,
+      53.5177901
+     ]
+    ]
+   },
+   "properties": {
+    "name": "82 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     31685167
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5207679,
+      53.5161712
+     ],
+     [
+      -113.5207615,
+      53.5156179
+     ],
+     [
+      -113.5207606,
+      53.5155414
+     ]
+    ]
+   },
+   "properties": {
+    "name": "112 Street NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     69306955
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5207679,
+      53.5161712
+     ],
+     [
+      -113.5206633,
+      53.5161711
+     ],
+     [
+      -113.5199968,
+      53.5161704
+     ],
+     [
+      -113.5179696,
+      53.516167
+     ],
+     [
+      -113.5178407,
+      53.5161668
+     ]
+    ]
+   },
+   "properties": {
+    "name": "80 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     135070012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5120936,
+      53.5238642
+     ],
+     [
+      -113.512323,
+      53.5238315
+     ],
+     [
+      -113.5125308,
+      53.5238305
+     ]
+    ]
+   },
+   "properties": {
+    "name": "88 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     183696035
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5149956,
+      53.5257517
+     ],
+     [
+      -113.5150277,
+      53.5257763
+     ],
+     [
+      -113.5150639,
+      53.5258009
+     ],
+     [
+      -113.5151953,
+      53.5258558
+     ],
+     [
+      -113.5175086,
+      53.5265131
+     ],
+     [
+      -113.5175826,
+      53.5265351
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Saskatchewan Drive NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     226589641
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5175826,
+      53.5265351
+     ],
+     [
+      -113.5176842,
+      53.5265932
+     ],
+     [
+      -113.5179143,
+      53.5266819
+     ],
+     [
+      -113.5180197,
+      53.5267132
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Saskatchewan Drive NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     226589641
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5175826,
+      53.5265351
+     ],
+     [
+      -113.5176362,
+      53.5265411
+     ],
+     [
+      -113.5176806,
+      53.5265416
+     ],
+     [
+      -113.5177072,
+      53.5265394
+     ],
+     [
+      -113.517737,
+      53.5265307
+     ],
+     [
+      -113.5177634,
+      53.5265132
+     ],
+     [
+      -113.5178024,
+      53.5264583
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     226589642
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5180197,
+      53.5267132
+     ],
+     [
+      -113.5178904,
+      53.5266322
+     ],
+     [
+      -113.5178575,
+      53.5266
+     ],
+     [
+      -113.517831,
+      53.5265582
+     ],
+     [
+      -113.5178185,
+      53.5265258
+     ],
+     [
+      -113.5178074,
+      53.526493
+     ],
+     [
+      -113.5178024,
+      53.5264583
+     ]
+    ]
+   },
+   "properties": {
+    "name": "111 Street NW",
+    "reason": "no_round_trip",
+    "highway": "tertiary",
+    "oneway": true,
+    "osm_way_ids": [
+     336151606
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5239012,
+      53.529464
+     ],
+     [
+      -113.5233234,
+      53.5292197
+     ],
+     [
+      -113.5228148,
+      53.5290249
+     ],
+     [
+      -113.5222489,
+      53.5288416
+     ],
+     [
+      -113.5215441,
+      53.5286267
+     ],
+     [
+      -113.5211484,
+      53.5284824
+     ],
+     [
+      -113.5207695,
+      53.5282623
+     ],
+     [
+      -113.520388,
+      53.5280725
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Saskatchewan Drive NW",
+    "reason": "no_round_trip",
+    "highway": "tertiary",
+    "oneway": false,
+    "osm_way_ids": [
+     337739639
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4945555,
+      53.5120783
+     ],
+     [
+      -113.4945672,
+      53.5121555
+     ],
+     [
+      -113.4945834,
+      53.5123532
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Gateway Boulevard NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     539102485
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4976304,
+      53.512359
+     ],
+     [
+      -113.4976319,
+      53.5122935
+     ],
+     [
+      -113.4976333,
+      53.512267
+     ],
+     [
+      -113.4976434,
+      53.5116671
+     ]
+    ]
+   },
+   "properties": {
+    "name": "104 Street NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     727426946
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4887334,
+      53.5180171
+     ],
+     [
+      -113.4876733,
+      53.5180131
+     ],
+     [
+      -113.487438,
+      53.5180122
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Whyte Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     1098326832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.520388,
+      53.5280725
+     ],
+     [
+      -113.5191565,
+      53.5273754
+     ],
+     [
+      -113.5185235,
+      53.5269847
+     ],
+     [
+      -113.5182394,
+      53.5268094
+     ],
+     [
+      -113.5181572,
+      53.5267734
+     ],
+     [
+      -113.5180197,
+      53.5267132
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Saskatchewan Drive NW",
+    "reason": "no_round_trip",
+    "highway": "tertiary",
+    "oneway": false,
+    "osm_way_ids": [
+     1239761092
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5252867,
+      53.5164219
+     ],
+     [
+      -113.5247631,
+      53.516332
+     ],
+     [
+      -113.5243648,
+      53.5162648
+     ],
+     [
+      -113.5241626,
+      53.5162341
+     ],
+     [
+      -113.5239535,
+      53.516213
+     ],
+     [
+      -113.5236979,
+      53.5162031
+     ],
+     [
+      -113.5234391,
+      53.5162075
+     ],
+     [
+      -113.5231171,
+      53.5162338
+     ],
+     [
+      -113.5229196,
+      53.5162634
+     ],
+     [
+      -113.5227522,
+      53.5163039
+     ],
+     [
+      -113.5225445,
+      53.5163606
+     ],
+     [
+      -113.5224064,
+      53.5164082
+     ],
+     [
+      -113.5222507,
+      53.516476
+     ],
+     [
+      -113.5220871,
+      53.5165514
+     ],
+     [
+      -113.5219727,
+      53.5166182
+     ],
+     [
+      -113.5218639,
+      53.5166971
+     ],
+     [
+      -113.5217931,
+      53.5167496
+     ],
+     [
+      -113.5217049,
+      53.5168347
+     ],
+     [
+      -113.5215956,
+      53.5169458
+     ],
+     [
+      -113.5215387,
+      53.5170287
+     ],
+     [
+      -113.5214684,
+      53.5171344
+     ],
+     [
+      -113.5213263,
+      53.5173784
+     ],
+     [
+      -113.5212052,
+      53.5176037
+     ],
+     [
+      -113.5211177,
+      53.5177487
+     ],
+     [
+      -113.5210311,
+      53.5178482
+     ],
+     [
+      -113.520936,
+      53.5179332
+     ],
+     [
+      -113.520902,
+      53.5179611
+     ],
+     [
+      -113.5208484,
+      53.517994
+     ],
+     [
+      -113.5207626,
+      53.5180235
+     ]
+    ]
+   },
+   "properties": {
+    "name": "82 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     8515770,
+     263145087
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5212819,
+      53.5177901
+     ],
+     [
+      -113.5213316,
+      53.5177101
+     ],
+     [
+      -113.5214746,
+      53.5174574
+     ],
+     [
+      -113.5216106,
+      53.5172402
+     ],
+     [
+      -113.5216927,
+      53.517088
+     ],
+     [
+      -113.5217774,
+      53.5169985
+     ],
+     [
+      -113.5218713,
+      53.5168891
+     ],
+     [
+      -113.5219729,
+      53.5167952
+     ],
+     [
+      -113.5220843,
+      53.5167132
+     ],
+     [
+      -113.5222363,
+      53.5166301
+     ],
+     [
+      -113.5223535,
+      53.5165676
+     ],
+     [
+      -113.5224783,
+      53.5165101
+     ],
+     [
+      -113.5225995,
+      53.5164609
+     ],
+     [
+      -113.522758,
+      53.5164078
+     ],
+     [
+      -113.5229283,
+      53.5163646
+     ],
+     [
+      -113.523163,
+      53.5163335
+     ],
+     [
+      -113.5231976,
+      53.5163311
+     ],
+     [
+      -113.5233618,
+      53.5163188
+     ],
+     [
+      -113.5236156,
+      53.5163198
+     ],
+     [
+      -113.5238837,
+      53.5163411
+     ],
+     [
+      -113.5242151,
+      53.5163861
+     ],
+     [
+      -113.5253928,
+      53.5165866
+     ],
+     [
+      -113.5254374,
+      53.5165965
+     ]
+    ]
+   },
+   "properties": {
+    "name": "82 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     31676218,
+     31685167
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5149835,
+      53.5247949
+     ],
+     [
+      -113.5149192,
+      53.5247952
+     ],
+     [
+      -113.5133255,
+      53.5247959
+     ],
+     [
+      -113.5129119,
+      53.5243273
+     ],
+     [
+      -113.5127178,
+      53.5241888
+     ],
+     [
+      -113.512547,
+      53.5240558
+     ],
+     [
+      -113.5125387,
+      53.5240341
+     ],
+     [
+      -113.5125355,
+      53.5240136
+     ],
+     [
+      -113.5125295,
+      53.523874
+     ],
+     [
+      -113.5125308,
+      53.5238305
+     ]
+    ]
+   },
+   "properties": {
+    "name": "89 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     183696034,
+     697173045
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.4938167,
+      53.534192
+     ],
+     [
+      -113.4935117,
+      53.5342955
+     ],
+     [
+      -113.4932187,
+      53.5344172
+     ],
+     [
+      -113.4926418,
+      53.5346499
+     ],
+     [
+      -113.4922235,
+      53.5348076
+     ],
+     [
+      -113.4917866,
+      53.5349424
+     ],
+     [
+      -113.4911976,
+      53.5351121
+     ]
+    ]
+   },
+   "properties": {
+    "name": "97 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "secondary",
+    "oneway": true,
+    "osm_way_ids": [
+     432373966,
+     639516720
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5149851,
+      53.5228994
+     ],
+     [
+      -113.5149839,
+      53.5229739
+     ],
+     [
+      -113.5149883,
+      53.5233777
+     ],
+     [
+      -113.5149817,
+      53.5237359
+     ],
+     [
+      -113.5149828,
+      53.5237945
+     ],
+     [
+      -113.5149834,
+      53.5238453
+     ]
+    ]
+   },
+   "properties": {
+    "name": "110 Street NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     23226331,
+     433406788,
+     433406789
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -113.5125308,
+      53.5238305
+     ],
+     [
+      -113.5128421,
+      53.5238368
+     ],
+     [
+      -113.5149072,
+      53.5238497
+     ],
+     [
+      -113.5149834,
+      53.5238453
+     ]
+    ]
+   },
+   "properties": {
+    "name": "88 Avenue NW",
+    "reason": "no_round_trip",
+    "highway": "residential",
+    "oneway": true,
+    "osm_way_ids": [
+     463555606,
+     697199716
+    ]
+   }
+  }
+ ]
+}

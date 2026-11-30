@@ -135,3 +135,4 @@ footer { flex: 0 0 220px; border-top: 1px solid var(--line); display: flex; flex
 .outlook { display: flex; gap: 18px; align-items: flex-start; }
 .outlook svg { background: #0b1426; border: 1px solid var(--line); border-radius: 6px; }
 .outlook .note { font-size: 11px; color: var(--muted); max-width: 360px; }
+.l-excl { background: repeating-linear-gradient(90deg, #64748b 0 3px, transparent 3px 7px); }

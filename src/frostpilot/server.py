@@ -68,7 +68,15 @@ def network():
     return {"geojson": net.to_geojson(), "depot": _ll(net.depot_node), "is_synthetic": net.is_synthetic,
             "source": net.source, "attribution": net.metadata.get("attribution"),
             "osm_base_timestamp": net.metadata.get("osm_base_timestamp"),
-            "waypoints": {w: _ll(w) for w in net.waypoints()}}
+            "waypoints": {w: _ll(w) for w in net.waypoints()},
+            "excluded": _excluded_layer()}
+
+
+def _excluded_layer() -> dict | None:
+    """OSM road pieces deliberately left out of the operational network (drawn greyed out, never routed)."""
+    name = net.metadata.get("excluded_layer")
+    p = cfg.network_path.parent / name if name else None
+    return json.loads(p.read_text(encoding="utf-8")) if p and p.exists() else None
 
 
 @app.get("/api/scenarios")

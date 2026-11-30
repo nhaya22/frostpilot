@@ -1,6 +1,6 @@
 # Road network validation
 
-Generated 2026-11-28T20:50:24+00:00 by `scripts/validate_network.py`.
+Generated 2026-11-30T13:25:32+00:00 by `scripts/validate_network.py`.
 
 * Network: `data/networks/edmonton_river_valley.geojson` — 573 segments, 68.0 km, OSM base 2026-06-01T08:52:28Z.
 * Reference: City of Edmonton Road Network (9j8t-zm52), 963 road centreline parts in the padded bbox, fetched 2026-11-28T09:36:10+00:00.

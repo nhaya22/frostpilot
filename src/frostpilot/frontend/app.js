@@ -27,6 +27,12 @@ const post = (path, data) => api(path, { method: "POST", headers: { "Content-Typ
 
 async function init() {
   net = await api("/api/network");
+  if (net.excluded) {   // road pieces deliberately outside the operational network: drawn grey, with the reason
+    L.geoJSON(net.excluded, {
+      style: () => ({ color: "#64748b", weight: 3, opacity: 0.75, dashArray: "3 5" }),
+      onEachFeature: (f, layer) => layer.bindTooltip(`${esc(f.properties.name)} · not used by the rover<br>${esc(net.excluded.reasons[f.properties.reason] || f.properties.reason)}`, { sticky: true }),
+    }).addTo(map);
+  }
   const gj = L.geoJSON(net.geojson, {
     style: () => ({ color: "#5b7bb0", weight: 4, opacity: 0.9 }),
     onEachFeature: (f, layer) => {

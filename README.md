@@ -48,6 +48,9 @@ On Linux or macOS use `.venv/bin/python` and `cp`.
 ```
 From a clean copy: install 23 s, all tests 143 s, first mission under a minute.
 
+**New to the project?** Read [docs/PRESENTING.md](docs/PRESENTING.md): a plain-language explanation, a
+screen guide and a 3-minute demo script.
+
 ## What happens in a mission
 1. **Trigger:** CLI, dashboard button, or the interval scheduler.
 2. **Collect:** weather (scenario or live Open-Meteo), road-weather station records, untrusted public notices.
