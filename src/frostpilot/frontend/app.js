@@ -236,6 +236,24 @@ function meter(label, v, max, d = 0) {
   return `<div>${esc(label)}: ${fmt(v, d)} / ${fmt(max, d)}</div><div class="meter"><div style="width:${pct}%;${pct > 80 ? "background:#f43f5e" : ""}"></div></div>`;
 }
 
+// Full, readable text of one audit event: JSON parts are pretty-printed.
+function eventDetail(e, msg) {
+  const pretty = (s) => {
+    if (typeof s !== "string") return JSON.stringify(s, null, 2);
+    const i = s.indexOf("{");
+    try { return (i > 0 ? s.slice(0, i) + "\n" : "") + JSON.stringify(JSON.parse(s.slice(Math.max(i, 0))), null, 2); }
+    catch { return s; }
+  };
+  const parts = [];
+  if (e.tool) parts.push(`tool: ${e.tool}`);
+  if (e.arguments && Object.keys(e.arguments).length) parts.push("arguments: " + JSON.stringify(e.arguments, null, 2));
+  if (e.result_summary) parts.push("result: " + pretty(e.result_summary));
+  if (e.explanation) parts.push("explanation: " + e.explanation);
+  if (e.error) parts.push("error: " + e.error);
+  if (e.state) parts.push(`mission state: ${e.state}`);
+  return parts.join("\n") || msg;
+}
+
 function rerenderStream() {
   $("stream").innerHTML = "";
   const keep = allEvents; allEvents = [];
@@ -258,8 +276,18 @@ function addEvent(e) {
   }
   const div = document.createElement("div");
   div.className = "ev" + (e.error ? " err" : "");
-  div.title = msg;
+  div.title = "Click to expand / collapse";
   div.innerHTML = `<span class="t">${esc(t)}</span><span class="k k-${esc(e.kind)}">${esc(e.kind)}</span><span class="msg">${esc(msg)}</span>`;
+  div.onclick = () => {
+    const open = div.classList.toggle("open");
+    let d = div.querySelector(".detail");
+    if (open && !d) {
+      d = document.createElement("pre");
+      d.className = "detail";
+      d.textContent = eventDetail(e, msg);
+      div.appendChild(d);
+    }
+  };
   const box = $("stream");
   const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
   box.appendChild(div);

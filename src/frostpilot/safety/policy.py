@@ -44,7 +44,7 @@ MAX_CONSECUTIVE_TOOL_FAILURES = 3   # same tool + same arguments
 MAX_TOTAL_TOOL_FAILURES = 8         # same tool, any arguments, per mission
 
 
-def _summ(d: dict | None, limit: int = 400) -> str:
+def _summ(d: dict | None, limit: int = 3000) -> str:   # audit copy for humans; the model gets full results separately
     s = json.dumps(d, default=str) if d is not None else ""
     return s if len(s) <= limit else s[:limit] + "…"
 

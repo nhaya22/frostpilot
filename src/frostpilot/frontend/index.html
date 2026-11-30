@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrostPilot Operations</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v=3">
 </head>
 <body>
 <header>
@@ -105,6 +105,7 @@
       <button data-tab="outlook">Frost outlook</button>
     </nav>
     <label class="tabopt" data-for="stream"><input type="checkbox" id="showAll" checked> show results</label>
+    <span class="muted tabopt small" data-for="stream">click a line to see it in full</span>
     <span class="muted tabopt" data-for="stream" id="traceRef"></span>
     <a class="tabopt hidden" data-for="wo" href="/api/work_orders.csv" download>Export CSV</a>
     <span class="tabopt hidden" data-for="outlook"><select id="outlookSrc"><option value="scenario">selected scenario (synthetic)</option><option value="live">live Open-Meteo</option></select></span>
@@ -117,6 +118,6 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=3"></script>
 </body>
 </html>

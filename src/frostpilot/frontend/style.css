@@ -136,3 +136,8 @@ footer { flex: 0 0 220px; border-top: 1px solid var(--line); display: flex; flex
 .outlook svg { background: #0b1426; border: 1px solid var(--line); border-radius: 6px; }
 .outlook .note { font-size: 11px; color: var(--muted); max-width: 360px; }
 .l-excl { background: repeating-linear-gradient(90deg, #64748b 0 3px, transparent 3px 7px); }
+.ev { cursor: pointer; }
+.ev:hover { background: #0f1a30; }
+.ev.open { background: #0f1a30; border-left: 2px solid var(--cyan); padding-left: 4px; }
+.ev .detail { margin: 4px 0 6px 104px; padding: 6px 8px; background: #0b1426; border: 1px solid var(--line); border-radius: 4px;
+  white-space: pre-wrap; word-break: break-word; color: var(--text); font-size: 11px; max-height: 320px; overflow: auto; cursor: text; }
