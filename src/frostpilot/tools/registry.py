@@ -6,6 +6,7 @@ the SafetyGateway (safety/policy.py) is the only caller.
 """
 from __future__ import annotations
 
+import json
 import time
 import uuid
 from dataclasses import dataclass
@@ -134,6 +135,15 @@ def get_road_state(ctx: MissionContext, a: NoArgs) -> dict:
             "limits": {"max_targets": ctx.cfg.max_targets, "max_route_distance_m": ctx.cfg.max_route_distance_m}}
 
 
+def _obs_from_row(r: dict) -> Observation:
+    return Observation(observation_id=r["observation_id"], segment_id=r["segment_id"], lon=r["lon"], lat=r["lat"],
+                       observed_at=datetime.fromisoformat(r["observed_at"]), source_type=SourceType(r["source_type"]),
+                       source_id=r["source_id"], surface_state=SurfaceState(r["surface_state"]),
+                       surface_temp_c=r["surface_temp_c"], friction=r["friction"], quality=Quality(r["quality"]),
+                       quality_flags=json.loads(r["quality_flags"] or "[]"), is_synthetic=bool(r["is_synthetic"]),
+                       provenance=r["provenance"] or "", mission_id=r["mission_id"])
+
+
 def get_observations(ctx: MissionContext, a: NoArgs) -> dict:
     now = _now()
     validated = validate_observations(ctx.pub.station_observations, ctx.net, now, ctx.cfg)
@@ -141,7 +151,13 @@ def get_observations(ctx: MissionContext, a: NoArgs) -> dict:
         ctx.db.insert_observation(o)
     # keep previously accepted external-report and rover observations
     keep = [o for o in ctx.observations if o.source_type != SourceType.rwis_synthetic]
-    ctx.observations = validated + keep
+    # rover readings from EARLIER missions that are still fresh: what the fleet already verified tonight counts as
+    # knowledge, so the next mission moves on to the next most important unknown roads instead of repeating them
+    have = {o.observation_id for o in keep}
+    since = (now - timedelta(hours=ctx.cfg.stale_after_h)).isoformat()
+    earlier = [_obs_from_row(r) for r in ctx.db.recent_rover_observations(since)
+               if r["observation_id"] not in have and r["mission_id"] != ctx.mission_id]
+    ctx.observations = validated + keep + earlier
     ctx.observations_loaded = True
     by_q: dict[str, int] = {}
     for o in validated:
@@ -149,6 +165,7 @@ def get_observations(ctx: MissionContext, a: NoArgs) -> dict:
     flagged = [{"observation_id": o.observation_id, "source_id": o.source_id, "segment_id": o.segment_id,
                 "quality": o.quality.value, "flags": o.quality_flags} for o in validated if o.quality != Quality.valid]
     return {"station_records": len(validated), "by_quality": by_q, "flagged": flagged,
+            "rover_readings_from_earlier_missions": len(earlier),
             "provenance": "synthetic RWIS station records (scenario)",
             "pending_external_reports": [{"report_id": r["report_id"], "source": r["source"],
                                           "received_at": r["received_at"]} for r in ctx.pub.external_reports

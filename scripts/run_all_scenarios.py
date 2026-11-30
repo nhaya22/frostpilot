@@ -53,6 +53,9 @@ def main() -> None:
     ks = KillSwitch(db)
     rows = []
     for sc in a.scenarios.split(","):
+        # every scenario is an independent test night: fresh database, so no rover knowledge carries over
+        db = Database(tmp / f"{sc}.db")
+        ks = KillSwitch(db)
         r = build_runner(cfg, db, ks, sc, a.policy).run()
         s = summarize(db, r)
         rows.append((sc, s))

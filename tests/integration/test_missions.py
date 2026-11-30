@@ -326,3 +326,19 @@ def test_llm_no_tool_call_nudged_then_terminated(env):
     prov = ScriptedProvider([[], [], [], []])
     res = make_runner(cfg, db, ks, "freezing_normal", policy=LLMPolicy(prov)).run()
     assert res.state == "FAILED" and res.outcome == "invalid_policy_output"
+
+
+def test_consecutive_missions_extend_coverage(env):
+    """Scheduled monitoring: fresh rover readings from earlier missions count as knowledge, so each new mission
+    inspects the next most important UNKNOWN roads instead of repeating the same ones; a road already verified
+    as hazardous is not revisited (it is known and has a work order)."""
+    cfg, db, ks = env
+    seen = []
+    for i in range(3):
+        res = make_runner(cfg, db, ks, "freezing_normal", trigger=f"scheduled:{i}", trigger_key=f"cov-{i}").run()
+        assert res.state == "COMPLETED"
+        seen.append([o["segment_id"] for o in db.observations_for_mission(res.mission_id)
+                     if o["source_type"] == "rover_synthetic"])
+    flat = [s for m in seen for s in m]
+    assert len(flat) == len(set(flat)) >= 8, seen
+    assert sum(s["status"] != "unverified" for s in db.all_segment_states()) == len(flat)

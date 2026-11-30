@@ -2,7 +2,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = (n, d = 2) => (n === null || n === undefined ? "—" : Number(n).toFixed(d));
+const fmt = (n, d = 2) => (n === null || n === undefined ? "-" : Number(n).toFixed(d));
 
 let net = null, segLayers = {}, lastEventId = 0, currentMission = null, scenarios = [];
 let replay = null, ageMode = false, allEvents = [], kpis = null, tab = "stream", segStates = {};
@@ -214,12 +214,12 @@ function renderPanels(s, m) {
   if (m) {
     $("stateTag").textContent = m.state; $("stateTag").className = "tag state-" + m.state;
     $("missionBox").className = "kv";
-    $("missionBox").innerHTML = kv({ Mission: m.mission_id, Scenario: m.scenario, Trigger: m.trigger, Outcome: m.db && m.db.outcome || (m.running ? "running…" : "—") });
+    $("missionBox").innerHTML = kv({ Mission: m.mission_id, Scenario: m.scenario, Trigger: m.trigger, Outcome: m.db && m.db.outcome || (m.running ? "running…" : "-") });
     $("decision").innerHTML = m.current_decision ? `<b>Agent:</b> ${esc(m.current_decision)}` : '<span class="muted">no decision yet</span>';
     const b = m.budget;
     $("budget").innerHTML = `<div class="budget">${meter("Tool calls", b.tool_calls, b.max_tool_calls)}${m.is_llm ? meter("LLM calls", b.llm_calls, b.max_llm_calls) + meter("Cost (credits)", b.cost_credits, b.max_cost_credits, 4) : '<div>LLM: none (deterministic test policy)</div>'}</div>`;
     $("roverBox").className = "kv";
-    $("roverBox").innerHTML = kv({ State: m.rover.state, Node: m.rover.node || "in transit", Target: m.rover.target || "—", Travelled: `${fmt(m.rover.distance_m, 0)} m`, Event: m.rover.last_event });
+    $("roverBox").innerHTML = kv({ State: m.rover.state, Node: m.rover.node || "in transit", Target: m.rover.target || "-", Travelled: `${fmt(m.rover.distance_m, 0)} m`, Event: m.rover.last_event });
     $("obsBox").className = "list";
     $("obsBox").innerHTML = (m.observations || []).map((o) => `<div class="item ${isHaz(o) ? "haz" : "ok"}"><b>${esc(o.segment_id)}</b> ${esc(o.surface_state)} · friction ${fmt(o.friction)} (${esc(o.friction_band || "")}) · ${fmt(o.surface_temp_c, 1)} °C<div class="small">${esc(o.observation_id)} · ${esc(o.provenance)}</div>${adviceHtml(o.treatment_advice)}</div>`).join("") || '<span class="muted">None yet</span>';
     $("woBox").className = "list";

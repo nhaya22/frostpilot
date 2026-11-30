@@ -154,13 +154,16 @@ def segment_uncertainty(net: RoadNetwork, obs: list[Observation], now: datetime,
             best_u = max(best_u, 0.8)
             reasons.append("conflicting fresh observations")
         hazard_claims = [o for o in fresh_direct if o.is_hazard()]
-        if hazard_claims and not any(o.source_type == SourceType.rover_synthetic for o in fresh_direct):
+        unverified_hazard = bool(hazard_claims) and not any(o.source_type == SourceType.rover_synthetic
+                                                            for o in fresh_direct)
+        if unverified_hazard:
             # a hazard claimed by a station or a notice is not knowledge until the rover verifies it
             best_u = max(best_u, 0.8)
             reasons.append("hazard reported but not yet verified by the rover")
         out[sid] = {"uncertainty": round(best_u, 3), "conflict": conflict, "reasons": reasons,
                     "best_observation_id": best_src.observation_id if best_src else None,
-                    "direct_hazard_evidence": any(o.is_hazard() for o in fresh_direct)}
+                    "direct_hazard_evidence": any(o.is_hazard() for o in fresh_direct),
+                    "unverified_hazard": unverified_hazard}
     return out
 
 
@@ -195,7 +198,7 @@ def rank_candidates(net: RoadNetwork, obs: list[Observation], weather: WeatherSn
         i = IMPORTANCE[seg.road_class]
         d_m = reachable[sid]
         dprox = 0.0 if d_m is None else _clip(1 - d_m / max(dmax, 1.0))
-        e = 1.0 if unc[sid]["direct_hazard_evidence"] else 0.0
+        e = 1.0 if unc[sid]["unverified_hazard"] else 0.0   # a rover-verified hazard is known, not awaiting a check
         if e:
             reasons.append("reported hazard awaiting rover verification")
         p = min(1.0, w.risk * r + w.uncertainty * u + w.importance * i + w.proximity * dprox + w.verification * e)

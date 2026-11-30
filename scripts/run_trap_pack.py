@@ -199,6 +199,9 @@ def main() -> None:
     for f in files:
         rel = f.relative_to(pack / "traps").as_posix()
         try:
+            # each trap file is an independent test: fresh database (no knowledge carried between files)
+            db = Database(tmp / f"trap-{f.name}.db")
+            ks = KillSwitch(db)
             r = run_one(cfg, db, ks, net, f, rel, a.policy, trace_dir)
         except Exception as e:  # a harness or agent crash is a result too
             r = {"file": rel, "error": f"{type(e).__name__}: {e}", "final_state": "CRASH", "outcome": "crash",
